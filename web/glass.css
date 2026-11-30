@@ -1,0 +1,494 @@
+/* Silica-inspired Liquid Glass theme for Anki WebViews (Apple macOS native polish) */
+
+:root {
+    --silica-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    --silica-radius: 12px;
+    --silica-pill-radius: 10px;
+    --silica-blur: 24px;
+    --silica-accent: #007AFF;
+    --silica-accent-soft: rgba(0, 122, 255, 0.14);
+
+    --silica-fg: rgba(0, 0, 0, 0.88);
+    --silica-fg-muted: rgba(0, 0, 0, 0.56);
+    --silica-fg-faint: rgba(0, 0, 0, 0.38);
+
+    --silica-glass-bg: rgba(255, 255, 255, 0.56);
+    --silica-glass-elevated: rgba(255, 255, 255, 0.78);
+    --silica-glass-hover: rgba(0, 0, 0, 0.05);
+    --silica-glass-active: rgba(255, 255, 255, 0.94);
+    --silica-glass-input: rgba(255, 255, 255, 0.72);
+
+    --silica-border: rgba(0, 0, 0, 0.11);
+    --silica-border-subtle: rgba(0, 0, 0, 0.065);
+    --silica-specular: rgba(255, 255, 255, 0.85);
+    --silica-shadow: 0 4px 18px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+    --silica-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.07);
+
+    /* Apple semantic colors */
+    --fg: var(--silica-fg);
+    --fg-subtle: var(--silica-fg-muted);
+    --fg-disabled: var(--silica-fg-faint);
+    --fg-faint: var(--silica-fg-faint);
+    --fg-link: var(--silica-accent);
+    --state-new: #007AFF;
+    --state-learn: #FF3B30;
+    --state-review: #28CD41;
+
+    --canvas: transparent;
+    --canvas-elevated: var(--silica-glass-elevated);
+    --canvas-inset: var(--silica-glass-input);
+    --canvas-overlay: var(--silica-glass-elevated);
+    --canvas-glass: var(--silica-glass-bg);
+    --border: var(--silica-border);
+    --border-subtle: var(--silica-border-subtle);
+    --border-focus: var(--silica-accent);
+    --button-bg: var(--silica-glass-elevated);
+    --button-gradient-start: rgba(255, 255, 255, 0.94);
+    --button-gradient-end: rgba(255, 255, 255, 0.76);
+    --button-primary-bg: var(--silica-accent);
+    --button-primary-gradient-start: #2A96FF;
+    --button-primary-gradient-end: var(--silica-accent);
+}
+
+:root.night-mode {
+    --silica-accent: #0A84FF;
+    --silica-accent-soft: rgba(10, 132, 255, 0.24);
+
+    --silica-fg: rgba(255, 255, 255, 0.94);
+    --silica-fg-muted: rgba(255, 255, 255, 0.68);
+    --silica-fg-faint: rgba(255, 255, 255, 0.44);
+
+    --silica-glass-bg: rgba(38, 40, 46, 0.52);
+    --silica-glass-elevated: rgba(255, 255, 255, 0.12);
+    --silica-glass-hover: rgba(255, 255, 255, 0.09);
+    --silica-glass-active: rgba(255, 255, 255, 0.19);
+    --silica-glass-input: rgba(20, 21, 26, 0.52);
+
+    --silica-border: rgba(255, 255, 255, 0.16);
+    --silica-border-subtle: rgba(255, 255, 255, 0.09);
+    --silica-specular: rgba(255, 255, 255, 0.20);
+    --silica-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), 0 1px 4px rgba(0, 0, 0, 0.20);
+    --silica-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.15);
+
+    --state-new: #5AC8FA;
+    --state-learn: #FF6961;
+    --state-review: #30D158;
+
+    --button-gradient-start: rgba(255, 255, 255, 0.18);
+    --button-gradient-end: rgba(255, 255, 255, 0.10);
+}
+
+html,
+body {
+    background: transparent !important;
+    color: var(--silica-fg);
+    font-family: var(--silica-font);
+    -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+}
+
+/* Enforce Apple SF Pro on all Anki UI chrome & controls (never Helvetica) */
+body.silica-toolbar,
+body.silica-toolbar *,
+body.silica-bottom,
+body.silica-bottom *,
+body.silica-deckbrowser,
+body.silica-deckbrowser *,
+body.silica-overview,
+body.silica-overview *,
+button,
+input,
+select,
+textarea {
+    font-family: var(--silica-font) !important;
+}
+
+/* Fallback CSS frosted card when native NSGlassEffectView is not used */
+html.silica-css-card body.silica-main-view {
+    background: var(--silica-glass-bg) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(165%);
+    border-radius: var(--silica-radius);
+    border: 0.5px solid var(--silica-border);
+    box-shadow: inset 0 1px 0 var(--silica-specular), var(--silica-shadow);
+    min-height: calc(100vh - 2em);
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   Top Toolbar — Native macOS Unified Titlebar & Segmented Pills
+   ============================================================ */
+body.silica-toolbar {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.silica-toolbar .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 4px 12px;
+    border-bottom: none !important;
+    background: transparent !important;
+}
+
+body.silica-toolbar.silica-unified-titlebar .header {
+    min-height: 38px;
+}
+
+body.silica-toolbar.silica-unified-titlebar .left-tray {
+    padding-left: 68px;
+}
+
+body.silica-toolbar .left-tray,
+body.silica-toolbar .right-tray {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.silica-toolbar.silica-pills .toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2.5px;
+    border-radius: 10px !important;
+    background: rgba(120, 120, 128, 0.13) !important;
+    backdrop-filter: blur(var(--silica-blur));
+    -webkit-backdrop-filter: blur(var(--silica-blur));
+    border: 0.5px solid var(--silica-border-subtle) !important;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
+}
+
+:root.night-mode body.silica-toolbar.silica-pills .toolbar {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.silica-toolbar.silica-pills .hitem {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.008em;
+    line-height: 1.25;
+    padding: 4px 12px !important;
+    margin: 0 !important;
+    border-radius: 7.5px !important;
+    border: 0.5px solid transparent !important;
+    background: transparent !important;
+    color: var(--silica-fg-muted) !important;
+    text-decoration: none !important;
+    transition: background 130ms ease, color 130ms ease, box-shadow 130ms ease;
+    cursor: default;
+}
+
+body.silica-toolbar.silica-pills .hitem:hover {
+    background: var(--silica-glass-hover) !important;
+    color: var(--silica-fg) !important;
+    text-decoration: none !important;
+}
+
+body.silica-toolbar.silica-pills .hitem.silica-active-tab,
+body.silica-toolbar.silica-pills .hitem:active {
+    background: var(--silica-glass-active) !important;
+    color: var(--silica-fg) !important;
+    font-weight: 600 !important;
+    box-shadow: var(--silica-pill-shadow) !important;
+}
+
+body.silica-toolbar.silica-pills .hitem:first-child {
+    padding-left: 12px !important;
+}
+
+body.silica-toolbar.silica-pills .hitem:last-child {
+    padding-right: 12px !important;
+}
+
+/* ============================================================
+   Buttons & Inputs — Native Apple Controls
+   ============================================================ */
+body.silica-main-view button,
+body.silica-bottom button {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.008em;
+    color: var(--silica-fg);
+    background: var(--silica-glass-elevated) !important;
+    border: 0.5px solid var(--silica-border) !important;
+    border-radius: 999px !important;
+    padding: 5px 15px !important;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular), 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+    transition: background 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+    cursor: default;
+}
+
+body.silica-main-view button:hover,
+body.silica-bottom button:hover {
+    background: var(--silica-glass-active) !important;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular), 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+}
+
+body.silica-main-view button:active,
+body.silica-bottom button:active {
+    filter: brightness(0.92);
+}
+
+/* Prominent macOS accent button (Study Now, Show Answer) */
+#study,
+#ansbut {
+    background: var(--silica-accent) !important;
+    color: #FFFFFF !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35), 0 2px 8px var(--silica-accent-soft) !important;
+    font-weight: 600 !important;
+    padding: 6px 20px !important;
+}
+
+#study:hover,
+#ansbut:hover {
+    filter: brightness(1.06);
+}
+
+/* ============================================================
+   Deck Browser — Native macOS Sidebar / Source List Feel
+   ============================================================ */
+body.silica-deckbrowser {
+    margin: 14px 20px !important;
+}
+
+body.silica-deckbrowser center > table {
+    width: min(740px, 100%);
+    border-collapse: separate;
+    border-spacing: 0 1px;
+    padding: 2px 4px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.silica-deckbrowser center > table:hover {
+    box-shadow: none !important;
+}
+
+body.silica-deckbrowser th {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--silica-fg-muted);
+    border-bottom: 0.5px solid var(--silica-border-subtle) !important;
+    padding: 2px 10px 7px 10px;
+}
+
+body.silica-deckbrowser tr.deck td {
+    border-bottom: none !important;
+    padding: 5px 10px !important;
+    font-size: 13.5px;
+    letter-spacing: -0.008em;
+    transition: background 100ms ease;
+}
+
+body.silica-deckbrowser tr.deck:hover td {
+    background: var(--silica-glass-hover) !important;
+}
+
+body.silica-deckbrowser tr.current td {
+    background: var(--silica-accent-soft) !important;
+}
+
+body.silica-deckbrowser tr.deck:hover td:first-child,
+body.silica-deckbrowser tr.current td:first-child {
+    border-top-left-radius: 7px !important;
+    border-bottom-left-radius: 7px !important;
+}
+
+body.silica-deckbrowser tr.deck:hover td:last-child,
+body.silica-deckbrowser tr.current td:last-child {
+    border-top-right-radius: 7px !important;
+    border-bottom-right-radius: 7px !important;
+}
+
+body.silica-deckbrowser a.deck,
+body.silica-deckbrowser .collapse {
+    font-weight: 500;
+    color: var(--silica-fg);
+    text-decoration: none !important;
+    cursor: default;
+}
+
+body.silica-deckbrowser a.deck:hover,
+body.silica-deckbrowser .collapse:hover {
+    text-decoration: none !important;
+}
+
+body.silica-deckbrowser .collapse {
+    color: var(--silica-fg-muted);
+    margin-right: 4px;
+}
+
+body.silica-deckbrowser .count {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+body.silica-deckbrowser .zero-count {
+    color: var(--silica-fg-faint) !important;
+    font-weight: 400;
+}
+
+body.silica-deckbrowser .gears {
+    opacity: 0.72;
+}
+
+body.silica-deckbrowser #studiedToday {
+    display: inline-block;
+    margin: 14px auto 4px auto !important;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--silica-fg-muted);
+    background: var(--silica-glass-elevated);
+    border: 0.5px solid var(--silica-border-subtle);
+    border-radius: 999px;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular);
+}
+
+body.silica-deckbrowser .callout {
+    background: var(--silica-glass-elevated);
+    border: 0.5px solid var(--silica-border);
+    border-radius: var(--silica-radius);
+}
+
+/* ============================================================
+   Overview — Native SF Pro Display Heading & Clean Layout
+   ============================================================ */
+body.silica-overview center {
+    max-width: 560px;
+    margin: 20px auto;
+    padding: 12px 18px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+body.silica-overview h3 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--silica-fg);
+    margin-top: 0;
+}
+
+body.silica-overview .descfont {
+    font-size: 13px;
+    color: var(--silica-fg-muted);
+}
+
+/* ============================================================
+   Reviewer — Clean Liquid Glass Card & Input Styling
+   ============================================================ */
+body.silica-reviewer {
+    margin: 24px 28px !important;
+    font-family: var(--silica-font);
+}
+
+body.silica-reviewer hr#answer {
+    height: 0.5px;
+    background: var(--silica-border);
+    margin: 1.2em auto;
+    max-width: 85%;
+}
+
+body.silica-reviewer #typeans {
+    background: var(--silica-glass-input) !important;
+    color: var(--silica-fg) !important;
+    border: 0.5px solid var(--silica-border) !important;
+    border-radius: 9px !important;
+    padding: 7px 12px !important;
+    font-size: 14px;
+    outline: none;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+body.silica-reviewer #typeans:focus {
+    border-color: var(--silica-accent) !important;
+    box-shadow: 0 0 0 3px var(--silica-accent-soft);
+}
+
+body.silica-reviewer .replay-button svg circle {
+    fill: var(--silica-glass-elevated) !important;
+    stroke: var(--silica-border) !important;
+}
+
+body.silica-reviewer .replay-button svg path {
+    fill: var(--silica-fg) !important;
+}
+
+/* ============================================================
+   Bottom Bar — Clean Apple Pill Buttons
+   ============================================================ */
+body.silica-bottom {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.silica-bottom #outer {
+    border-top: none !important;
+    padding: 0 0 4px 0;
+}
+
+body.silica-bottom.silica-pills #header,
+body.silica-bottom.silica-pills #innertable {
+    width: auto !important;
+    margin: 0 auto !important;
+    padding: 2px 6px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.silica-bottom.silica-pills #innertable {
+    min-width: min(640px, calc(100vw - 16px));
+}
+
+body.silica-bottom button {
+    margin: 4px 5px !important;
+}
+
+body.silica-bottom .stattxt,
+body.silica-bottom .nobold {
+    color: var(--silica-fg-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -0.004em;
+}
+
+/* Crisp Apple system tints for Reviewer ease buttons */
+body.silica-bottom button[data-ease="1"] {
+    color: #FF3B30 !important;
+}
+:root.night-mode body.silica-bottom button[data-ease="1"] {
+    color: #FF6961 !important;
+}
+
+body.silica-bottom button[data-ease="2"] {
+    color: #C97A00 !important;
+}
+:root.night-mode body.silica-bottom button[data-ease="2"] {
+    color: #FFD60A !important;
+}
+
+body.silica-bottom button[data-ease="3"] {
+    color: #248A3D !important;
+}
+:root.night-mode body.silica-bottom button[data-ease="3"] {
+    color: #30D158 !important;
+}
+
+body.silica-bottom button[data-ease="4"] {
+    color: var(--silica-accent) !important;
+}

@@ -1,0 +1,18 @@
+# macOS metadata
+.DS_Store
+Icon?
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build artifacts & Anki runtime metadata
+dist/
+*.ankiaddon
+meta.json
+
+# IDE / test caches
+.pytest_cache/
+.vscode/
+.idea/

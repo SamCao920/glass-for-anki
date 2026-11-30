@@ -1,0 +1,16 @@
+{
+    "enabled": true,
+    "glass_style": "regular",
+    "window_material": "menu",
+    "blur_level": 0.65,
+    "unified_titlebar": true,
+    "floating_pills": true,
+    "style_dialogs": true,
+    "stay_active": true,
+    "card_corner_radius": 12,
+    "card_inset": 8,
+    "light_card_opacity": 0.14,
+    "dark_card_opacity": 0.0,
+    "accent_color": "system",
+    "reduce_transparency": false
+}

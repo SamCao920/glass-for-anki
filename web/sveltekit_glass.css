@@ -1,0 +1,205 @@
+/* Silica Liquid Glass styling for Anki SvelteKit pages (Stats, Add Cards / Editor, Deck Options, Card Info) */
+
+:root {
+    --silica-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    --silica-accent: #007AFF;
+    --silica-accent-soft: rgba(0, 122, 255, 0.14);
+    --silica-fg: rgba(0, 0, 0, 0.88);
+    --silica-fg-muted: rgba(0, 0, 0, 0.58);
+    --silica-surface: rgba(255, 255, 255, 0.50);
+    --silica-surface-inset: rgba(255, 255, 255, 0.56);
+    --silica-surface-hover: rgba(255, 255, 255, 0.74);
+    --silica-border: rgba(0, 0, 0, 0.10);
+    --silica-border-subtle: rgba(0, 0, 0, 0.065);
+    --silica-specular: rgba(255, 255, 255, 0.82);
+
+    --fg: var(--silica-fg);
+    --fg-subtle: var(--silica-fg-muted);
+    --fg-link: var(--silica-accent);
+    --canvas: transparent;
+    --canvas-elevated: var(--silica-surface);
+    --canvas-inset: var(--silica-surface-inset);
+    --canvas-overlay: var(--silica-surface-hover);
+    --canvas-code: var(--silica-surface-inset);
+    --canvas-glass: var(--silica-surface);
+    --border: var(--silica-border);
+    --border-subtle: var(--silica-border-subtle);
+    --border-focus: var(--silica-accent);
+    --button-bg: var(--silica-surface-inset);
+    --button-gradient-start: rgba(255, 255, 255, 0.86);
+    --button-gradient-end: rgba(255, 255, 255, 0.68);
+    --shadow: rgba(0, 0, 0, 0.10);
+    --bs-body-bg: transparent;
+    --bs-body-color: var(--silica-fg);
+    --bs-body-font-family: var(--silica-font);
+    --bs-border-color: var(--silica-border-subtle);
+}
+
+:root.night-mode {
+    --silica-accent: #0A84FF;
+    --silica-accent-soft: rgba(10, 132, 255, 0.24);
+    --silica-fg: rgba(255, 255, 255, 0.94);
+    --silica-fg-muted: rgba(255, 255, 255, 0.72);
+    --silica-surface: rgba(255, 255, 255, 0.07);
+    --silica-surface-inset: rgba(255, 255, 255, 0.08);
+    --silica-surface-hover: rgba(255, 255, 255, 0.15);
+    --silica-border: rgba(255, 255, 255, 0.15);
+    --silica-border-subtle: rgba(255, 255, 255, 0.10);
+    --silica-specular: rgba(255, 255, 255, 0.18);
+
+    --button-gradient-start: rgba(255, 255, 255, 0.18);
+    --button-gradient-end: rgba(255, 255, 255, 0.10);
+    --shadow: rgba(0, 0, 0, 0.28);
+}
+
+html,
+body {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--silica-fg);
+    font-family: var(--silica-font) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--silica-font) !important;
+}
+
+/* Stats & Deck Options elevated translucent glass cards */
+[class*="container"].light,
+[class*="container"].dark,
+.card,
+.sticky-container {
+    background: var(--silica-surface) !important;
+    background-color: var(--silica-surface) !important;
+    border: 0.5px solid var(--silica-border-subtle) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular), 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Editor (Add Cards / Browser): remove nested boxes so each field is ONE clean glass card */
+.editor-toolbar,
+.editing-area,
+.fields,
+.field-container,
+.rich-text-input,
+.rich-text-relative,
+.rich-text-editable,
+anki-editable,
+.label-container,
+.field-header,
+.plain-text-input {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.field-container,
+.rich-text-input,
+.rich-text-editable,
+anki-editable,
+.CodeMirror,
+.CodeMirror-gutters,
+.CodeMirror-scroll {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.CodeMirror,
+.CodeMirror-lines {
+    color: var(--silica-fg) !important;
+}
+
+.editor-toolbar {
+    padding: 4px 0 6px 0 !important;
+    border-bottom: 0.5px solid var(--silica-border-subtle) !important;
+}
+
+.editor-field {
+    background: var(--silica-surface-inset) !important;
+    border: 0.5px solid var(--silica-border-subtle) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
+    overflow: hidden;
+}
+
+.editor-field:focus-within {
+    outline: none !important;
+    border-color: var(--silica-accent) !important;
+    box-shadow: 0 0 0 2.5px var(--silica-accent-soft), inset 0 0.5px 0 var(--silica-specular) !important;
+}
+
+/* Preserve Anki's segmented button-group corners while giving buttons clean glass surfaces */
+.icon-button,
+.label-button,
+.linkb {
+    background: var(--silica-surface) !important;
+    border-color: var(--silica-border-subtle) !important;
+    color: var(--silica-fg) !important;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
+}
+
+.icon-button:hover,
+.label-button:hover,
+.linkb:hover {
+    background: var(--silica-surface-hover) !important;
+    border-color: var(--silica-border) !important;
+}
+
+.icon-button.active,
+.label-button.active {
+    background: var(--silica-accent) !important;
+    color: #FFFFFF !important;
+}
+
+/* Tag editor & tags at the bottom of Editor */
+.tag-editor {
+    background: var(--silica-surface-inset) !important;
+    border: 0.5px solid var(--silica-border-subtle) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
+}
+
+.tag {
+    background: var(--silica-surface-hover) !important;
+    border: 0.5px solid var(--silica-border-subtle) !important;
+    border-radius: 999px !important;
+    padding: 1px 8px !important;
+    color: var(--silica-fg) !important;
+}
+
+.modal-content,
+.modal-header,
+.modal-footer,
+.autocomplete-menu,
+.history-entry,
+.item-card {
+    background: var(--silica-surface-hover) !important;
+    border-color: var(--silica-border) !important;
+    color: var(--silica-fg) !important;
+    border-radius: 12px !important;
+}
+
+input,
+select,
+textarea,
+.form-select,
+.form-control {
+    background: var(--silica-surface-inset) !important;
+    background-color: var(--silica-surface-inset) !important;
+    border: 0.5px solid var(--silica-border) !important;
+    border-radius: 8px !important;
+    color: var(--silica-fg) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--silica-accent) !important;
+    box-shadow: 0 0 0 3px var(--silica-accent-soft) !important;
+}
