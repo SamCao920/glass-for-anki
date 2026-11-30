@@ -2,6 +2,14 @@
 
 An Anki add-on that brings a native macOS Liquid Glass aesthetic to Anki, inspired by [dqhieu/Silica](https://github.com/dqhieu/Silica).
 
+![Silica Glass for Anki Hero](assets/hero.jpg)
+
+## Screenshots
+
+| Light & Dark Mode | Reviewer |
+| :---: | :---: |
+| ![Light Mode and Dark Mode](assets/light-dark.jpg) | ![Reviewer](assets/reviewer.jpg) |
+
 ## Features
 
 - **Behind-window translucency:** Uses macOS `NSVisualEffectView` and CoreGraphics window blur for soft, frosted window backdrops.
