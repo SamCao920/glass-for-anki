@@ -10,9 +10,14 @@ from aqt.qt import QAction, QTimer, Qt
 from aqt.theme import theme_manager
 from aqt.webview import AnkiWebViewKind
 
-from .config import GlassConfig
+from .config import GlassConfig, migrate_raw_config
 from .qt_theme import GlassWindowController, build_qt_stylesheet
-from .web_hooks import apply_web_content, inject_live_into_webview, inject_sveltekit_glass
+from .web_hooks import (
+    apply_web_content,
+    inject_live_into_webview,
+    inject_sveltekit_glass,
+    inject_sveltekit_glass_if_needed,
+)
 
 _ADDON_PACKAGE = mw.addonManager.addonFromModule(__name__)
 _CONTROLLER = GlassWindowController()
@@ -24,20 +29,14 @@ _MAIN_WEBVIEW_KINDS = (
     AnkiWebViewKind.MAIN,
     AnkiWebViewKind.BOTTOM_TOOLBAR,
 )
-_SECONDARY_WEBVIEW_KINDS = (
-    AnkiWebViewKind.DECK_STATS,
-    AnkiWebViewKind.EDITOR,
-    AnkiWebViewKind.DECK_OPTIONS,
-    AnkiWebViewKind.BROWSER_CARD_INFO,
-    AnkiWebViewKind.PREVIEWER,
-    AnkiWebViewKind.PREFERENCES,
-    AnkiWebViewKind.CARD_LAYOUT,
-)
 
 
 def _load_config() -> GlassConfig:
     raw = mw.addonManager.getConfig(__name__)
-    return GlassConfig.from_dict(raw)
+    cfg, migrated = migrate_raw_config(raw)
+    if migrated:
+        _save_config(cfg)
+    return cfg
 
 
 def _save_config(cfg: GlassConfig) -> None:
@@ -69,13 +68,20 @@ def _refresh_all(cfg: GlassConfig | None = None) -> None:
         mw_state=state,
         is_toolbar=True,
     )
+    main_web = getattr(mw, "web", None)
     inject_live_into_webview(
-        getattr(mw, "web", None),
+        main_web,
         cfg=cfg,
         dark_mode=dark,
         uses_native_card=uses_native,
         mw_state=state,
         is_toolbar=False,
+    )
+    inject_sveltekit_glass_if_needed(
+        main_web,
+        addon_package=_ADDON_PACKAGE,
+        cfg=cfg,
+        dark_mode=dark,
     )
     inject_live_into_webview(
         getattr(mw, "bottomWeb", None),
@@ -126,15 +132,34 @@ def _on_state_did_change(new_state: str, _old_state: str) -> None:
         try:
             if getattr(mw, "windowHandle", None) is None or mw.windowHandle() is None:
                 return
+            dark = _is_dark()
+            uses_native = _CONTROLLER.uses_native_card_surface(cfg)
             _CONTROLLER.sync_main_card_geometry(mw)
             inject_live_into_webview(
                 getattr(mw, "toolbarWeb", None),
                 cfg=cfg,
-                dark_mode=_is_dark(),
-                uses_native_card=_CONTROLLER.uses_native_card_surface(cfg),
+                dark_mode=dark,
+                uses_native_card=uses_native,
                 mw_state=new_state,
                 is_toolbar=True,
             )
+            main_web = getattr(mw, "web", None)
+            if main_web is not None:
+                _CONTROLLER.make_webview_transparent(main_web, transparent=True, dark_mode=dark)
+                inject_live_into_webview(
+                    main_web,
+                    cfg=cfg,
+                    dark_mode=dark,
+                    uses_native_card=uses_native,
+                    mw_state=new_state,
+                    is_toolbar=False,
+                )
+                inject_sveltekit_glass_if_needed(
+                    main_web,
+                    addon_package=_ADDON_PACKAGE,
+                    cfg=cfg,
+                    dark_mode=dark,
+                )
         except RuntimeError:
             pass
 
@@ -185,7 +210,14 @@ def _on_webview_did_inject_style(webview: Any) -> None:
             mw_state=getattr(mw, "state", None),
             is_toolbar=(kind == AnkiWebViewKind.TOP_TOOLBAR),
         )
-    elif kind in _SECONDARY_WEBVIEW_KINDS:
+        if kind == AnkiWebViewKind.MAIN:
+            inject_sveltekit_glass_if_needed(
+                webview,
+                addon_package=_ADDON_PACKAGE,
+                cfg=cfg,
+                dark_mode=dark,
+            )
+    elif kind is not None and kind not in _MAIN_WEBVIEW_KINDS:
         _SECONDARY_WEBVIEWS.add(webview)
         _apply_to_secondary_webview(webview, cfg=cfg, dark=dark)
 

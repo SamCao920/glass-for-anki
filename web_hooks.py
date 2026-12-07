@@ -18,13 +18,28 @@ def active_toolbar_tab_id(state: str | None) -> str:
 def build_dynamic_css_vars(cfg: GlassConfig, *, dark_mode: bool, uses_native_card: bool) -> str:
     """Generate per-user CSS variables reflecting current add-on settings."""
     accent = cfg.accent_hex(dark_mode)
+    ar, ag, ab = cfg.accent_rgb(dark_mode)
     blur_px = int(round(cfg.blur_level * 38))
     if dark_mode:
         opacity = cfg.card_opacity(True)
         glass_bg = f"rgba(38, 40, 46, {opacity:.2f})"
+        accent_glass_top = f"rgba({ar}, {ag}, {ab}, 0.62)"
+        accent_glass_bottom = f"rgba({ar}, {ag}, {ab}, 0.44)"
+        accent_glass_hover_top = f"rgba({ar}, {ag}, {ab}, 0.74)"
+        accent_glass_hover_bottom = f"rgba({ar}, {ag}, {ab}, 0.54)"
+        accent_border = f"rgba({min(255, ar + 70)}, {min(255, ag + 70)}, {min(255, ab + 70)}, 0.48)"
+        accent_glow = f"rgba({ar}, {ag}, {ab}, 0.32)"
+        accent_soft = f"rgba({ar}, {ag}, {ab}, 0.24)"
     else:
         opacity = cfg.card_opacity(False)
         glass_bg = f"rgba(255, 255, 255, {opacity:.2f})"
+        accent_glass_top = f"rgba({ar}, {ag}, {ab}, 0.78)"
+        accent_glass_bottom = f"rgba({ar}, {ag}, {ab}, 0.62)"
+        accent_glass_hover_top = f"rgba({ar}, {ag}, {ab}, 0.86)"
+        accent_glass_hover_bottom = f"rgba({ar}, {ag}, {ab}, 0.72)"
+        accent_border = "rgba(255, 255, 255, 0.45)"
+        accent_glow = f"rgba({ar}, {ag}, {ab}, 0.26)"
+        accent_soft = f"rgba({ar}, {ag}, {ab}, 0.14)"
 
     # When native NSGlassEffectView handles the card backdrop, let the WebView
     # remain fully transparent on the main canvas so native Liquid Glass refracts cleanly.
@@ -38,8 +53,20 @@ def build_dynamic_css_vars(cfg: GlassConfig, *, dark_mode: bool, uses_native_car
 :root {{
     --silica-radius: {cfg.card_corner_radius}px;
     --silica-accent: {accent};
+    --silica-accent-soft: {accent_soft};
+    --silica-accent-glass-top: {accent_glass_top};
+    --silica-accent-glass-bottom: {accent_glass_bottom};
+    --silica-accent-glass-hover-top: {accent_glass_hover_top};
+    --silica-accent-glass-hover-bottom: {accent_glass_hover_bottom};
+    --silica-accent-border: {accent_border};
+    --silica-accent-glow: {accent_glow};
     --silica-glass-bg: {glass_bg};
     --silica-blur: {blur_px}px;
+    --canvas: transparent !important;
+}}
+html, body {{
+    background: transparent !important;
+    background-color: transparent !important;
 }}
 {main_bg_override}
 """
@@ -182,6 +209,56 @@ def inject_sveltekit_glass(
     else:
         js = f"""
 (function() {{
+    let link = document.getElementById('silica-sveltekit-css');
+    if (!link) {{
+        link = document.createElement('link');
+        link.id = 'silica-sveltekit-css';
+        link.rel = 'stylesheet';
+        link.href = {json.dumps(href)};
+        document.head.appendChild(link);
+    }} else {{
+        link.disabled = false;
+    }}
+    let vars = document.getElementById('silica-sveltekit-vars');
+    if (!vars) {{
+        vars = document.createElement('style');
+        vars.id = 'silica-sveltekit-vars';
+        document.head.appendChild(vars);
+    }}
+    vars.textContent = {json.dumps(dyn_css)};
+}})();
+"""
+    try:
+        webview.eval(js)
+    except Exception:
+        pass
+
+
+def inject_sveltekit_glass_if_needed(
+    webview: Any,
+    *,
+    addon_package: str,
+    cfg: GlassConfig,
+    dark_mode: bool,
+) -> None:
+    """Inject SvelteKit Liquid Glass CSS into a main webview when hosting a SvelteKit page (e.g. Congrats)."""
+    if webview is None:
+        return
+    href = f"/_addons/{addon_package}/web/sveltekit_glass.css"
+    dyn_css = build_dynamic_css_vars(cfg, dark_mode=dark_mode, uses_native_card=True)
+    if not cfg.enabled:
+        js = """
+(function() {
+    const link = document.getElementById('silica-sveltekit-css');
+    if (link) link.disabled = true;
+    const vars = document.getElementById('silica-sveltekit-vars');
+    if (vars) vars.remove();
+})();
+"""
+    else:
+        js = f"""
+(function() {{
+    if (document.querySelector('link[href*="/web/glass.css"]')) return;
     let link = document.getElementById('silica-sveltekit-css');
     if (!link) {{
         link = document.createElement('link');

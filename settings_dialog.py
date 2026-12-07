@@ -106,13 +106,13 @@ class GlassSettingsDialog(QDialog):
         metrics_form.setSpacing(8)
 
         self.radius_spin = QSpinBox()
-        self.radius_spin.setRange(0, 24)
+        self.radius_spin.setRange(0, 32)
         self.radius_spin.setSuffix(" px")
         self.radius_spin.setValue(config.card_corner_radius)
         metrics_form.addRow("Card Corner Radius:", self.radius_spin)
 
         self.inset_spin = QSpinBox()
-        self.inset_spin.setRange(0, 20)
+        self.inset_spin.setRange(0, 40)
         self.inset_spin.setSuffix(" px")
         self.inset_spin.setValue(config.card_inset)
         metrics_form.addRow("Card Inset:", self.inset_spin)

@@ -1,17 +1,29 @@
-/* Silica Liquid Glass styling for Anki SvelteKit pages (Stats, Add Cards / Editor, Deck Options, Card Info) */
+/* Silica Liquid Glass styling for Anki SvelteKit pages (Stats, Add Cards / Editor, Deck Options, Preferences, Card Info, Previewer, Card Layout, Import/Export, Congrats) */
 
 :root {
     --silica-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    --silica-blur: 24px;
     --silica-accent: #007AFF;
     --silica-accent-soft: rgba(0, 122, 255, 0.14);
+    --silica-accent-glass-top: rgba(0, 122, 255, 0.78);
+    --silica-accent-glass-bottom: rgba(0, 122, 255, 0.62);
+    --silica-accent-glass-hover-top: rgba(0, 122, 255, 0.86);
+    --silica-accent-glass-hover-bottom: rgba(0, 122, 255, 0.72);
+    --silica-accent-border: rgba(255, 255, 255, 0.45);
+    --silica-accent-glow: rgba(0, 122, 255, 0.24);
+
     --silica-fg: rgba(0, 0, 0, 0.88);
     --silica-fg-muted: rgba(0, 0, 0, 0.58);
     --silica-surface: rgba(255, 255, 255, 0.50);
     --silica-surface-inset: rgba(255, 255, 255, 0.56);
     --silica-surface-hover: rgba(255, 255, 255, 0.74);
-    --silica-border: rgba(0, 0, 0, 0.10);
-    --silica-border-subtle: rgba(0, 0, 0, 0.065);
-    --silica-specular: rgba(255, 255, 255, 0.82);
+    --silica-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.46) 55%, rgba(255, 255, 255, 0.56) 100%);
+    --silica-glass-sheen-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 55%, rgba(255, 255, 255, 0.72) 100%);
+    --silica-glass-card: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.40) 100%);
+    --silica-border: rgba(255, 255, 255, 0.62);
+    --silica-border-subtle: rgba(0, 0, 0, 0.08);
+    --silica-specular: rgba(255, 255, 255, 0.88);
+    --silica-rim-bottom: rgba(0, 0, 0, 0.06);
 
     --fg: var(--silica-fg);
     --fg-subtle: var(--silica-fg-muted);
@@ -22,43 +34,75 @@
     --canvas-overlay: var(--silica-surface-hover);
     --canvas-code: var(--silica-surface-inset);
     --canvas-glass: var(--silica-surface);
-    --border: var(--silica-border);
+    --border: var(--silica-border-subtle);
     --border-subtle: var(--silica-border-subtle);
     --border-focus: var(--silica-accent);
     --button-bg: var(--silica-surface-inset);
-    --button-gradient-start: rgba(255, 255, 255, 0.86);
-    --button-gradient-end: rgba(255, 255, 255, 0.68);
+    --button-gradient-start: rgba(255, 255, 255, 0.84);
+    --button-gradient-end: rgba(255, 255, 255, 0.62);
     --shadow: rgba(0, 0, 0, 0.10);
     --bs-body-bg: transparent;
     --bs-body-color: var(--silica-fg);
     --bs-body-font-family: var(--silica-font);
     --bs-border-color: var(--silica-border-subtle);
+    --bs-card-bg: transparent;
+    --bs-accordion-bg: transparent;
+    --bs-accordion-btn-bg: transparent;
+    --bs-accordion-active-bg: var(--silica-surface);
+    --bs-accordion-border-color: var(--silica-border-subtle);
 }
 
 :root.night-mode {
-    --silica-accent: #0A84FF;
-    --silica-accent-soft: rgba(10, 132, 255, 0.24);
+    --silica-accent: #3B99FC;
+    --silica-accent-soft: rgba(59, 153, 252, 0.24);
+    --silica-accent-glass-top: rgba(59, 153, 252, 0.62);
+    --silica-accent-glass-bottom: rgba(59, 153, 252, 0.44);
+    --silica-accent-glass-hover-top: rgba(59, 153, 252, 0.74);
+    --silica-accent-glass-hover-bottom: rgba(59, 153, 252, 0.54);
+    --silica-accent-border: rgba(130, 195, 255, 0.48);
+    --silica-accent-glow: rgba(59, 153, 252, 0.28);
+
     --silica-fg: rgba(255, 255, 255, 0.94);
     --silica-fg-muted: rgba(255, 255, 255, 0.72);
-    --silica-surface: rgba(255, 255, 255, 0.07);
+    --silica-surface: rgba(255, 255, 255, 0.08);
     --silica-surface-inset: rgba(255, 255, 255, 0.08);
     --silica-surface-hover: rgba(255, 255, 255, 0.15);
-    --silica-border: rgba(255, 255, 255, 0.15);
-    --silica-border-subtle: rgba(255, 255, 255, 0.10);
-    --silica-specular: rgba(255, 255, 255, 0.18);
+    --silica-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.10) 100%);
+    --silica-glass-sheen-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.23) 0%, rgba(255, 255, 255, 0.11) 55%, rgba(255, 255, 255, 0.15) 100%);
+    --silica-glass-card: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.05) 100%);
+    --silica-border: rgba(255, 255, 255, 0.20);
+    --silica-border-subtle: rgba(255, 255, 255, 0.11);
+    --silica-specular: rgba(255, 255, 255, 0.26);
+    --silica-rim-bottom: rgba(255, 255, 255, 0.08);
 
-    --button-gradient-start: rgba(255, 255, 255, 0.18);
-    --button-gradient-end: rgba(255, 255, 255, 0.10);
+    --button-gradient-start: rgba(255, 255, 255, 0.16);
+    --button-gradient-end: rgba(255, 255, 255, 0.08);
     --shadow: rgba(0, 0, 0, 0.28);
 }
 
 html,
-body {
+body,
+#svelte,
+main {
     background: transparent !important;
     background-color: transparent !important;
     color: var(--silica-fg);
     font-family: var(--silica-font) !important;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif !important;
+    letter-spacing: -0.024em;
+    font-weight: 600;
+}
+
+p {
+    line-height: 1.55;
+    color: var(--silica-fg-muted);
 }
 
 body,
@@ -69,19 +113,53 @@ textarea {
     font-family: var(--silica-font) !important;
 }
 
-/* Stats & Deck Options elevated translucent glass cards */
+/* Stats, Deck Options, Preferences & Card Info elevated Liquid Glass cards */
 [class*="container"].light,
 [class*="container"].dark,
 .card,
-.sticky-container {
-    background: var(--silica-surface) !important;
-    background-color: var(--silica-surface) !important;
-    border: 0.5px solid var(--silica-border-subtle) !important;
-    border-radius: 12px !important;
-    box-shadow: inset 0 0.5px 0 var(--silica-specular), 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+.sticky-container,
+.accordion-item,
+.list-group-item,
+.alert {
+    background: var(--silica-glass-card) !important;
+    background-color: transparent !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(180%);
+    border: 0.5px solid var(--silica-border) !important;
+    border-radius: 14px !important;
+    box-shadow:
+        inset 0 1px 0 var(--silica-specular),
+        inset 0 -0.5px 0 var(--silica-rim-bottom),
+        0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    color: var(--silica-fg) !important;
 }
 
-/* Editor (Add Cards / Browser): remove nested boxes so each field is ONE clean glass card */
+/* Accordions (Deck Options) */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.accordion-button {
+    background: transparent !important;
+    color: var(--silica-fg) !important;
+    box-shadow: none !important;
+    border-radius: 14px !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background: var(--silica-surface) !important;
+    color: var(--silica-fg) !important;
+}
+
+/* Editor (Add Cards / Browser): airy padding, quiet field headers, borderless utility icons, sleek recessed glass fields */
+body:has(.editor-toolbar),
+body:has(.fields) {
+    padding: 10px 18px 14px 18px !important;
+    box-sizing: border-box;
+}
+
 .editor-toolbar,
 .editing-area,
 .fields,
@@ -116,75 +194,274 @@ anki-editable,
 }
 
 .editor-toolbar {
-    padding: 4px 0 6px 0 !important;
+    padding: 4px 0 10px 0 !important;
+    margin-bottom: 6px !important;
     border-bottom: 0.5px solid var(--silica-border-subtle) !important;
+    gap: 6px !important;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.label-container,
+.field-header {
+    padding: 0 2px 3px 2px !important;
+    color: var(--silica-fg-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.005em;
+}
+
+.label-name {
+    color: var(--silica-fg-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* Keep field collapse/pin/HTML buttons clean & borderless at rest (eliminates visual clutter) */
+.label-container .icon-button,
+.label-container .label-button,
+.label-container button,
+.field-header .icon-button,
+.field-header button,
+.tag-editor .icon-button,
+.tag-editor button {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    opacity: 0.48;
+    border-radius: 999px !important;
+    transition: opacity 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.label-container .icon-button:hover,
+.label-container .label-button:hover,
+.label-container button:hover,
+.field-header .icon-button:hover,
+.field-header button:hover,
+.tag-editor .icon-button:hover,
+.tag-editor button:hover {
+    background: var(--silica-surface-hover) !important;
+    border-color: var(--silica-border-subtle) !important;
+    opacity: 1;
+}
+
+.label-container .icon-button.active,
+.field-header .icon-button.active {
+    background: var(--silica-accent-soft) !important;
+    border-color: var(--silica-accent-border) !important;
+    color: var(--silica-accent) !important;
+    opacity: 1;
 }
 
 .editor-field {
-    background: var(--silica-surface-inset) !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(165%);
     border: 0.5px solid var(--silica-border-subtle) !important;
-    border-radius: 10px !important;
-    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
+    border-radius: 11px !important;
+    padding: 3px 6px !important;
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.12) !important;
     overflow: hidden;
+    transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+:root:not(.night-mode) .editor-field {
+    background: rgba(255, 255, 255, 0.54) !important;
+    border-color: rgba(0, 0, 0, 0.09) !important;
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+.editor-field:hover {
+    border-color: var(--silica-border) !important;
 }
 
 .editor-field:focus-within {
     outline: none !important;
+    background: rgba(255, 255, 255, 0.085) !important;
     border-color: var(--silica-accent) !important;
-    box-shadow: 0 0 0 2.5px var(--silica-accent-soft), inset 0 0.5px 0 var(--silica-specular) !important;
+    box-shadow:
+        0 0 0 3px var(--silica-accent-soft),
+        inset 0 0.5px 0 var(--silica-specular) !important;
 }
 
-/* Preserve Anki's segmented button-group corners while giving buttons clean glass surfaces */
+:root:not(.night-mode) .editor-field:focus-within {
+    background: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* All Buttons — Refined Liquid Glass surfaces (Bootstrap, Stats, Deck Options, Preferences, Editor toolbar) */
+.btn,
+.btn-secondary,
+.btn-outline-secondary,
+.btn-outline-primary,
 .icon-button,
 .label-button,
 .linkb {
-    background: var(--silica-surface) !important;
-    border-color: var(--silica-border-subtle) !important;
+    background: var(--silica-glass-sheen) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(185%);
+    border: 0.5px solid var(--silica-border-subtle) !important;
     color: var(--silica-fg) !important;
-    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        0 1px 4px rgba(0, 0, 0, 0.08) !important;
+    transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
+.editor-toolbar .icon-button,
+.editor-toolbar .label-button,
+.editor-toolbar .linkb {
+    border-radius: 7px !important;
+}
+
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-outline-secondary,
+.btn-outline-primary {
+    border-radius: 999px !important;
+}
+
+.btn-group > .btn {
+    border-radius: 0 !important;
+}
+.btn-group > .btn:first-child {
+    border-top-left-radius: 999px !important;
+    border-bottom-left-radius: 999px !important;
+}
+.btn-group > .btn:last-child {
+    border-top-right-radius: 999px !important;
+    border-bottom-right-radius: 999px !important;
+}
+
+.btn:hover,
+.btn-secondary:hover,
+.btn-outline-secondary:hover,
+.btn-outline-primary:hover,
 .icon-button:hover,
 .label-button:hover,
 .linkb:hover {
-    background: var(--silica-surface-hover) !important;
+    background: var(--silica-glass-sheen-hover) !important;
     border-color: var(--silica-border) !important;
+    color: var(--silica-fg) !important;
 }
 
+/* Tinted Liquid Glass for Primary & Active Buttons */
+.btn-primary,
+.btn-check:checked + .btn,
 .icon-button.active,
-.label-button.active {
-    background: var(--silica-accent) !important;
+.label-button.active,
+.nav-pills .nav-link.active {
+    background: linear-gradient(
+        180deg,
+        var(--silica-accent-glass-top) 0%,
+        var(--silica-accent-glass-bottom) 100%
+    ) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(195%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(195%);
+    border: 0.5px solid var(--silica-accent-border) !important;
     color: #FFFFFF !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.14),
+        0 3px 12px var(--silica-accent-glow) !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(
+        180deg,
+        var(--silica-accent-glass-hover-top) 0%,
+        var(--silica-accent-glass-hover-bottom) 100%
+    ) !important;
+}
+
+/* Tabs & Pills (Stats, Preferences, Card Layout) */
+.nav-tabs,
+.nav-pills {
+    border-bottom: none !important;
+    gap: 4px;
+}
+
+.nav-tabs .nav-link,
+.nav-pills .nav-link {
+    background: transparent !important;
+    color: var(--silica-fg-muted) !important;
+    border: 0.5px solid transparent !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    transition: background 140ms ease, color 140ms ease;
+}
+
+.nav-tabs .nav-link:hover,
+.nav-pills .nav-link:hover {
+    background: var(--silica-surface) !important;
+    color: var(--silica-fg) !important;
+}
+
+.nav-tabs .nav-link.active {
+    background: var(--silica-glass-sheen) !important;
+    color: var(--silica-fg) !important;
+    border: 0.5px solid var(--silica-border) !important;
+    box-shadow: inset 0 1px 0 var(--silica-specular) !important;
 }
 
 /* Tag editor & tags at the bottom of Editor */
 .tag-editor {
-    background: var(--silica-surface-inset) !important;
-    border: 0.5px solid var(--silica-border-subtle) !important;
-    border-radius: 10px !important;
-    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
+    background: var(--silica-glass-card) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(175%);
+    border: 0.5px solid var(--silica-border) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 0 var(--silica-specular) !important;
 }
 
-.tag {
-    background: var(--silica-surface-hover) !important;
-    border: 0.5px solid var(--silica-border-subtle) !important;
+.tag,
+.badge {
+    background: var(--silica-glass-sheen) !important;
+    border: 0.5px solid var(--silica-border) !important;
     border-radius: 999px !important;
-    padding: 1px 8px !important;
+    padding: 2px 9px !important;
     color: var(--silica-fg) !important;
+    box-shadow: inset 0 1px 0 var(--silica-specular) !important;
 }
 
+/* Modals, Dropdowns, Popovers, Autocomplete */
 .modal-content,
 .modal-header,
 .modal-footer,
 .autocomplete-menu,
+.dropdown-menu,
+.popover,
 .history-entry,
 .item-card {
-    background: var(--silica-surface-hover) !important;
-    border-color: var(--silica-border) !important;
+    background: var(--silica-glass-card) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(190%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(190%);
+    border: 0.5px solid var(--silica-border) !important;
     color: var(--silica-fg) !important;
-    border-radius: 12px !important;
+    border-radius: 14px !important;
+    box-shadow:
+        inset 0 1px 0 var(--silica-specular),
+        0 8px 28px rgba(0, 0, 0, 0.22) !important;
 }
 
+.dropdown-item {
+    color: var(--silica-fg) !important;
+    border-radius: 8px !important;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: var(--silica-surface-hover) !important;
+    color: var(--silica-fg) !important;
+}
+
+/* Form Inputs, Selects & Switches */
 input,
 select,
 textarea,
@@ -192,14 +469,44 @@ textarea,
 .form-control {
     background: var(--silica-surface-inset) !important;
     background-color: var(--silica-surface-inset) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(175%);
     border: 0.5px solid var(--silica-border) !important;
-    border-radius: 8px !important;
+    border-radius: 10px !important;
     color: var(--silica-fg) !important;
+    box-shadow: inset 0 1px 0 var(--silica-specular) !important;
 }
 
 input:focus,
 select:focus,
-textarea:focus {
+textarea:focus,
+.form-select:focus,
+.form-control:focus {
     border-color: var(--silica-accent) !important;
-    box-shadow: 0 0 0 3px var(--silica-accent-soft) !important;
+    box-shadow:
+        0 0 0 3px var(--silica-accent-soft),
+        inset 0 1px 0 var(--silica-specular) !important;
+}
+
+.form-check-input {
+    background-color: var(--silica-surface-inset) !important;
+    border: 0.5px solid var(--silica-border) !important;
+}
+
+.form-check-input:checked {
+    background-color: var(--silica-accent-glass-top) !important;
+    border-color: var(--silica-accent-border) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.40),
+        0 1px 6px var(--silica-accent-glow) !important;
+}
+
+/* Tables inside Stats & Card Info */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: var(--silica-surface);
+    --bs-table-hover-bg: var(--silica-surface-hover);
+    --bs-table-color: var(--silica-fg);
+    --bs-table-border-color: var(--silica-border-subtle);
+    color: var(--silica-fg) !important;
 }

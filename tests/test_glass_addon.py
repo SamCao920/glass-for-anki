@@ -58,10 +58,48 @@ class TestGlassConfig(unittest.TestCase):
         self.assertEqual(cfg.window_material, "menu")
         self.assertAlmostEqual(cfg.blur_level, 1.0)
         self.assertEqual(cfg.accent_color, "system")
-        self.assertEqual(cfg.card_corner_radius, 24)
+        self.assertEqual(cfg.card_corner_radius, 32)
         self.assertEqual(cfg.card_inset, 0)
         self.assertAlmostEqual(cfg.light_card_opacity, 0.95)
         self.assertAlmostEqual(cfg.dark_card_opacity, 0.0)
+        self.assertEqual(cfg.accent_rgb(False), (10, 132, 255))
+
+    def test_default_inset_and_radius(self) -> None:
+        cfg = config_mod.GlassConfig.from_dict({})
+        self.assertEqual(cfg.card_inset, 24)
+        self.assertEqual(cfg.card_corner_radius, 18)
+
+    def test_migrate_v1_config_upgrades_default_inset_and_preserves_custom(self) -> None:
+        migrated_cfg, did_migrate = config_mod.migrate_raw_config(
+            {"card_inset": 8, "card_corner_radius": 12}
+        )
+        self.assertTrue(did_migrate)
+        self.assertEqual(migrated_cfg.config_version, 2)
+        self.assertEqual(migrated_cfg.card_inset, 24)
+        self.assertEqual(migrated_cfg.card_corner_radius, 18)
+
+        custom_cfg, did_migrate_custom = config_mod.migrate_raw_config(
+            {"card_inset": 14, "card_corner_radius": 10}
+        )
+        self.assertTrue(did_migrate_custom)
+        self.assertEqual(custom_cfg.card_inset, 14)
+        self.assertEqual(custom_cfg.card_corner_radius, 10)
+
+        already_v2, did_migrate_v2 = config_mod.migrate_raw_config(
+            {"config_version": 2, "card_inset": 8, "card_corner_radius": 12}
+        )
+        self.assertFalse(did_migrate_v2)
+        self.assertEqual(already_v2.card_inset, 8)
+
+        # Simulate Anki's addonManager.getConfig() merging config.json + old meta.json
+        cfg_json = json.loads((ROOT / "config.json").read_text())
+        old_meta = {"card_inset": 8, "card_corner_radius": 12}
+        merged_by_anki = {**cfg_json, **old_meta}
+        anki_migrated, did_anki_migrate = config_mod.migrate_raw_config(merged_by_anki)
+        self.assertTrue(did_anki_migrate)
+        self.assertEqual(anki_migrated.config_version, 2)
+        self.assertEqual(anki_migrated.card_inset, 24)
+        self.assertEqual(anki_migrated.card_corner_radius, 18)
 
     def test_reduce_transparency_raises_opacity(self) -> None:
         cfg = config_mod.GlassConfig(light_card_opacity=0.35, dark_card_opacity=0.30, reduce_transparency=True)
@@ -87,6 +125,9 @@ class TestQtStylesheet(unittest.TestCase):
         self.assertIn("#5856D6", light_qss)
         self.assertIn("#5E5CE6", dark_qss)
         self.assertIn("QPushButton", dark_qss)
+        self.assertIn("qlineargradient", dark_qss)
+        self.assertIn("QProgressBar", dark_qss)
+        self.assertIn("QToolTip", dark_qss)
 
     def test_qss_parses_without_qt_warnings(self) -> None:
         from PyQt6.QtCore import Qt, qInstallMessageHandler
@@ -240,6 +281,24 @@ class TestWebHooks(unittest.TestCase):
         self.assertEqual(len(captured), 2)
         self.assertIn("/_addons/glass_for_anki/web/sveltekit_glass.css", captured[0])
         self.assertIn("link.disabled = true", captured[1])
+
+    def test_inject_sveltekit_glass_if_needed_for_main_sveltekit_pages(self) -> None:
+        captured: list[str] = []
+
+        class FakeWebView:
+            def eval(self, js: str) -> None:
+                captured.append(js)
+
+        web_mod.inject_sveltekit_glass_if_needed(
+            FakeWebView(),
+            addon_package="glass_for_anki",
+            cfg=config_mod.GlassConfig(),
+            dark_mode=True,
+        )
+        self.assertEqual(len(captured), 1)
+        self.assertIn('/web/glass.css', captured[0])
+        self.assertIn('/_addons/glass_for_anki/web/sveltekit_glass.css', captured[0])
+        self.assertIn('--canvas: transparent !important;', captured[0])
 
 
 class TestMacOSBridge(unittest.TestCase):

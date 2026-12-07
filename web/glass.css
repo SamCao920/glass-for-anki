@@ -1,28 +1,41 @@
-/* Silica-inspired Liquid Glass theme for Anki WebViews (Apple macOS native polish) */
+/* Silica-inspired Liquid Glass theme for Anki WebViews (Apple macOS 26 Tahoe polish) */
 
 :root {
     --silica-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
-    --silica-radius: 12px;
-    --silica-pill-radius: 10px;
+    --silica-display-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    --silica-radius: 18px;
+    --silica-pill-radius: 999px;
     --silica-blur: 24px;
     --silica-accent: #007AFF;
-    --silica-accent-soft: rgba(0, 122, 255, 0.14);
+    --silica-accent-soft: rgba(0, 122, 255, 0.13);
+    --silica-accent-glass-top: rgba(0, 122, 255, 0.78);
+    --silica-accent-glass-bottom: rgba(0, 122, 255, 0.62);
+    --silica-accent-glass-hover-top: rgba(0, 122, 255, 0.86);
+    --silica-accent-glass-hover-bottom: rgba(0, 122, 255, 0.72);
+    --silica-accent-border: rgba(255, 255, 255, 0.45);
+    --silica-accent-glow: rgba(0, 122, 255, 0.24);
 
-    --silica-fg: rgba(0, 0, 0, 0.88);
-    --silica-fg-muted: rgba(0, 0, 0, 0.56);
-    --silica-fg-faint: rgba(0, 0, 0, 0.38);
+    --silica-fg: rgba(0, 0, 0, 0.86);
+    --silica-fg-muted: rgba(0, 0, 0, 0.52);
+    --silica-fg-faint: rgba(0, 0, 0, 0.26);
 
     --silica-glass-bg: rgba(255, 255, 255, 0.56);
-    --silica-glass-elevated: rgba(255, 255, 255, 0.78);
-    --silica-glass-hover: rgba(0, 0, 0, 0.05);
-    --silica-glass-active: rgba(255, 255, 255, 0.94);
-    --silica-glass-input: rgba(255, 255, 255, 0.72);
+    --silica-glass-elevated: rgba(255, 255, 255, 0.66);
+    --silica-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.48) 55%, rgba(255, 255, 255, 0.58) 100%);
+    --silica-glass-sheen-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.64) 55%, rgba(255, 255, 255, 0.74) 100%);
+    --silica-glass-track: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(235, 238, 245, 0.30) 100%);
+    --silica-glass-hover: rgba(0, 0, 0, 0.045);
+    --silica-glass-active: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.80) 100%);
+    --silica-glass-input: rgba(255, 255, 255, 0.56);
+    --silica-row-selected: linear-gradient(180deg, rgba(0, 122, 255, 0.16) 0%, rgba(0, 122, 255, 0.10) 100%);
 
-    --silica-border: rgba(0, 0, 0, 0.11);
+    --silica-border: rgba(0, 0, 0, 0.10);
+    --silica-border-outer: rgba(0, 0, 0, 0.10);
     --silica-border-subtle: rgba(0, 0, 0, 0.065);
-    --silica-specular: rgba(255, 255, 255, 0.85);
-    --silica-shadow: 0 4px 18px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
-    --silica-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.07);
+    --silica-specular: rgba(255, 255, 255, 0.88);
+    --silica-rim-bottom: rgba(0, 0, 0, 0.05);
+    --silica-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.05);
+    --silica-pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.07);
 
     /* Apple semantic colors */
     --fg: var(--silica-fg);
@@ -39,43 +52,55 @@
     --canvas-inset: var(--silica-glass-input);
     --canvas-overlay: var(--silica-glass-elevated);
     --canvas-glass: var(--silica-glass-bg);
-    --border: var(--silica-border);
+    --border: var(--silica-border-outer);
     --border-subtle: var(--silica-border-subtle);
     --border-focus: var(--silica-accent);
     --button-bg: var(--silica-glass-elevated);
-    --button-gradient-start: rgba(255, 255, 255, 0.94);
-    --button-gradient-end: rgba(255, 255, 255, 0.76);
-    --button-primary-bg: var(--silica-accent);
-    --button-primary-gradient-start: #2A96FF;
-    --button-primary-gradient-end: var(--silica-accent);
+    --button-gradient-start: rgba(255, 255, 255, 0.86);
+    --button-gradient-end: rgba(255, 255, 255, 0.60);
+    --button-primary-bg: var(--silica-accent-glass-top);
+    --button-primary-gradient-start: var(--silica-accent-glass-top);
+    --button-primary-gradient-end: var(--silica-accent-glass-bottom);
 }
 
 :root.night-mode {
-    --silica-accent: #0A84FF;
-    --silica-accent-soft: rgba(10, 132, 255, 0.24);
+    --silica-accent: #3B99FC;
+    --silica-accent-soft: rgba(59, 153, 252, 0.20);
+    --silica-accent-glass-top: rgba(59, 153, 252, 0.62);
+    --silica-accent-glass-bottom: rgba(59, 153, 252, 0.44);
+    --silica-accent-glass-hover-top: rgba(59, 153, 252, 0.74);
+    --silica-accent-glass-hover-bottom: rgba(59, 153, 252, 0.54);
+    --silica-accent-border: rgba(130, 195, 255, 0.42);
+    --silica-accent-glow: rgba(59, 153, 252, 0.28);
 
-    --silica-fg: rgba(255, 255, 255, 0.94);
-    --silica-fg-muted: rgba(255, 255, 255, 0.68);
-    --silica-fg-faint: rgba(255, 255, 255, 0.44);
+    --silica-fg: rgba(255, 255, 255, 0.91);
+    --silica-fg-muted: rgba(255, 255, 255, 0.54);
+    --silica-fg-faint: rgba(255, 255, 255, 0.24);
 
-    --silica-glass-bg: rgba(38, 40, 46, 0.52);
-    --silica-glass-elevated: rgba(255, 255, 255, 0.12);
-    --silica-glass-hover: rgba(255, 255, 255, 0.09);
-    --silica-glass-active: rgba(255, 255, 255, 0.19);
-    --silica-glass-input: rgba(20, 21, 26, 0.52);
+    --silica-glass-bg: rgba(38, 40, 46, 0.48);
+    --silica-glass-elevated: rgba(255, 255, 255, 0.08);
+    --silica-glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.08) 100%);
+    --silica-glass-sheen-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.09) 55%, rgba(255, 255, 255, 0.13) 100%);
+    --silica-glass-track: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.06) 100%);
+    --silica-glass-hover: rgba(255, 255, 255, 0.065);
+    --silica-glass-active: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.12) 100%);
+    --silica-glass-input: rgba(255, 255, 255, 0.07);
+    --silica-row-selected: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.07) 100%);
 
-    --silica-border: rgba(255, 255, 255, 0.16);
-    --silica-border-subtle: rgba(255, 255, 255, 0.09);
-    --silica-specular: rgba(255, 255, 255, 0.20);
-    --silica-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), 0 1px 4px rgba(0, 0, 0, 0.20);
-    --silica-pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.15);
+    --silica-border: rgba(255, 255, 255, 0.14);
+    --silica-border-outer: rgba(255, 255, 255, 0.12);
+    --silica-border-subtle: rgba(255, 255, 255, 0.075);
+    --silica-specular: rgba(255, 255, 255, 0.24);
+    --silica-rim-bottom: rgba(255, 255, 255, 0.06);
+    --silica-shadow: 0 10px 30px rgba(0, 0, 0, 0.34), 0 1px 4px rgba(0, 0, 0, 0.20);
+    --silica-pill-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.10);
 
     --state-new: #5AC8FA;
     --state-learn: #FF6961;
     --state-review: #30D158;
 
-    --button-gradient-start: rgba(255, 255, 255, 0.18);
-    --button-gradient-end: rgba(255, 255, 255, 0.10);
+    --button-gradient-start: rgba(255, 255, 255, 0.14);
+    --button-gradient-end: rgba(255, 255, 255, 0.06);
 }
 
 html,
@@ -84,6 +109,8 @@ body {
     color: var(--silica-fg);
     font-family: var(--silica-font);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
     font-kerning: normal;
     text-rendering: optimizeLegibility;
 }
@@ -104,20 +131,23 @@ textarea {
     font-family: var(--silica-font) !important;
 }
 
-/* Fallback CSS frosted card when native NSGlassEffectView is not used */
+/* Fallback CSS Liquid Glass card when native NSGlassEffectView is not used */
 html.silica-css-card body.silica-main-view {
     background: var(--silica-glass-bg) !important;
-    backdrop-filter: blur(var(--silica-blur)) saturate(165%);
-    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(165%);
+    backdrop-filter: blur(var(--silica-blur)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(185%);
     border-radius: var(--silica-radius);
     border: 0.5px solid var(--silica-border);
-    box-shadow: inset 0 1px 0 var(--silica-specular), var(--silica-shadow);
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        inset 0 -0.5px 0 var(--silica-rim-bottom),
+        var(--silica-shadow);
     min-height: calc(100vh - 2em);
     box-sizing: border-box;
 }
 
 /* ============================================================
-   Top Toolbar — Native macOS Unified Titlebar & Segmented Pills
+   Top Toolbar — Native macOS 26 Liquid Glass Capsule Segmented Bar
    ============================================================ */
 body.silica-toolbar {
     background: transparent !important;
@@ -130,14 +160,14 @@ body.silica-toolbar .header {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
     box-sizing: border-box;
-    min-height: 36px;
-    padding: 4px 12px;
+    min-height: 40px;
+    padding: 6px 12px 2px 12px;
     border-bottom: none !important;
     background: transparent !important;
 }
 
 body.silica-toolbar.silica-unified-titlebar .header {
-    min-height: 38px;
+    min-height: 42px;
 }
 
 body.silica-toolbar.silica-unified-titlebar .left-tray {
@@ -155,32 +185,31 @@ body.silica-toolbar.silica-pills .toolbar {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    padding: 2.5px;
-    border-radius: 10px !important;
-    background: rgba(120, 120, 128, 0.13) !important;
-    backdrop-filter: blur(var(--silica-blur));
-    -webkit-backdrop-filter: blur(var(--silica-blur));
-    border: 0.5px solid var(--silica-border-subtle) !important;
-    box-shadow: inset 0 0.5px 0 var(--silica-specular) !important;
-}
-
-:root.night-mode body.silica-toolbar.silica-pills .toolbar {
-    background: rgba(255, 255, 255, 0.08) !important;
+    padding: 3px;
+    border-radius: 999px !important;
+    background: var(--silica-glass-track) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(190%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(190%);
+    border: 0.5px solid var(--silica-border) !important;
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        inset 0 -0.5px 0 var(--silica-rim-bottom),
+        var(--silica-pill-shadow) !important;
 }
 
 body.silica-toolbar.silica-pills .hitem {
     font-size: 13px !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.008em;
+    font-weight: 450 !important;
+    letter-spacing: -0.01em;
     line-height: 1.25;
-    padding: 4px 12px !important;
+    padding: 5px 14px !important;
     margin: 0 !important;
-    border-radius: 7.5px !important;
+    border-radius: 999px !important;
     border: 0.5px solid transparent !important;
     background: transparent !important;
     color: var(--silica-fg-muted) !important;
     text-decoration: none !important;
-    transition: background 130ms ease, color 130ms ease, box-shadow 130ms ease;
+    transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
     cursor: default;
 }
 
@@ -194,75 +223,106 @@ body.silica-toolbar.silica-pills .hitem.silica-active-tab,
 body.silica-toolbar.silica-pills .hitem:active {
     background: var(--silica-glass-active) !important;
     color: var(--silica-fg) !important;
-    font-weight: 600 !important;
-    box-shadow: var(--silica-pill-shadow) !important;
+    font-weight: 560 !important;
+    border: 0.5px solid var(--silica-border) !important;
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        inset 0 -0.5px 0 var(--silica-rim-bottom),
+        0 1px 4px rgba(0, 0, 0, 0.14) !important;
 }
 
 body.silica-toolbar.silica-pills .hitem:first-child {
-    padding-left: 12px !important;
+    padding-left: 14px !important;
 }
 
 body.silica-toolbar.silica-pills .hitem:last-child {
-    padding-right: 12px !important;
+    padding-right: 14px !important;
 }
 
 /* ============================================================
-   Buttons & Inputs — Native Apple Controls
+   Buttons & Inputs — Liquid Glass Capsule Controls
    ============================================================ */
 body.silica-main-view button,
 body.silica-bottom button {
     font-size: 13px !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.008em;
+    font-weight: 480 !important;
+    letter-spacing: -0.01em;
     color: var(--silica-fg);
-    background: var(--silica-glass-elevated) !important;
+    background: var(--silica-glass-sheen) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(185%);
     border: 0.5px solid var(--silica-border) !important;
     border-radius: 999px !important;
-    padding: 5px 15px !important;
-    box-shadow: inset 0 0.5px 0 var(--silica-specular), 0 1px 2px rgba(0, 0, 0, 0.08) !important;
-    transition: background 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+    padding: 6px 17px !important;
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        inset 0 -0.5px 0 var(--silica-rim-bottom),
+        0 2px 8px rgba(0, 0, 0, 0.12) !important;
+    transition: background 140ms ease, box-shadow 140ms ease, border-color 140ms ease, transform 110ms ease;
     cursor: default;
 }
 
 body.silica-main-view button:hover,
 body.silica-bottom button:hover {
-    background: var(--silica-glass-active) !important;
-    box-shadow: inset 0 0.5px 0 var(--silica-specular), 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+    background: var(--silica-glass-sheen-hover) !important;
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        inset 0 -0.5px 0 var(--silica-rim-bottom),
+        0 4px 12px rgba(0, 0, 0, 0.16) !important;
 }
 
 body.silica-main-view button:active,
 body.silica-bottom button:active {
-    filter: brightness(0.92);
+    transform: scale(0.975);
+    filter: brightness(0.95);
 }
 
-/* Prominent macOS accent button (Study Now, Show Answer) */
+/* Prominent Tinted Liquid Glass Button (Study Now, Show Answer) */
 #study,
 #ansbut {
-    background: var(--silica-accent) !important;
+    background: linear-gradient(
+        180deg,
+        var(--silica-accent-glass-top) 0%,
+        var(--silica-accent-glass-bottom) 100%
+    ) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(200%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(200%);
     color: #FFFFFF !important;
-    border: 0.5px solid rgba(255, 255, 255, 0.24) !important;
-    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35), 0 2px 8px var(--silica-accent-soft) !important;
-    font-weight: 600 !important;
-    padding: 6px 20px !important;
+    border: 0.5px solid var(--silica-accent-border) !important;
+    box-shadow:
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.48),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.14),
+        0 4px 16px var(--silica-accent-glow) !important;
+    font-weight: 580 !important;
+    padding: 6px 24px !important;
+    text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.18);
 }
 
 #study:hover,
 #ansbut:hover {
-    filter: brightness(1.06);
+    background: linear-gradient(
+        180deg,
+        var(--silica-accent-glass-hover-top) 0%,
+        var(--silica-accent-glass-hover-bottom) 100%
+    ) !important;
+    box-shadow:
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.58),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.18),
+        0 6px 20px var(--silica-accent-glow) !important;
 }
 
 /* ============================================================
-   Deck Browser — Native macOS Sidebar / Source List Feel
+   Deck Browser — Native macOS Source List Typography & Hierarchy
    ============================================================ */
 body.silica-deckbrowser {
-    margin: 14px 20px !important;
+    margin: 22px 32px !important;
 }
 
 body.silica-deckbrowser center > table {
-    width: min(740px, 100%);
+    width: min(760px, 100%);
     border-collapse: separate;
-    border-spacing: 0 1px;
-    padding: 2px 4px !important;
+    border-spacing: 0 2px;
+    padding: 0 !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -272,21 +332,34 @@ body.silica-deckbrowser center > table:hover {
     box-shadow: none !important;
 }
 
+body.silica-deckbrowser tr.top-level-drag-row td {
+    padding: 0 !important;
+    height: 6px !important;
+    line-height: 0 !important;
+}
+
 body.silica-deckbrowser th {
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--silica-fg-muted);
     border-bottom: 0.5px solid var(--silica-border-subtle) !important;
-    padding: 2px 10px 7px 10px;
+    padding: 2px 14px 9px 14px;
+}
+
+body.silica-deckbrowser th.count {
+    text-align: right;
+    width: 68px;
 }
 
 body.silica-deckbrowser tr.deck td {
     border-bottom: none !important;
-    padding: 5px 10px !important;
-    font-size: 13.5px;
-    letter-spacing: -0.008em;
-    transition: background 100ms ease;
+    padding: 7px 14px !important;
+    font-size: 14px;
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+    transition: background 110ms ease;
 }
 
 body.silica-deckbrowser tr.deck:hover td {
@@ -294,27 +367,33 @@ body.silica-deckbrowser tr.deck:hover td {
 }
 
 body.silica-deckbrowser tr.current td {
-    background: var(--silica-accent-soft) !important;
+    background: var(--silica-row-selected) !important;
+    border-top: 0.5px solid var(--silica-border-subtle);
+    border-bottom: 0.5px solid var(--silica-border-subtle);
 }
 
 body.silica-deckbrowser tr.deck:hover td:first-child,
 body.silica-deckbrowser tr.current td:first-child {
-    border-top-left-radius: 7px !important;
-    border-bottom-left-radius: 7px !important;
+    border-top-left-radius: 10px !important;
+    border-bottom-left-radius: 10px !important;
 }
 
 body.silica-deckbrowser tr.deck:hover td:last-child,
 body.silica-deckbrowser tr.current td:last-child {
-    border-top-right-radius: 7px !important;
-    border-bottom-right-radius: 7px !important;
+    border-top-right-radius: 10px !important;
+    border-bottom-right-radius: 10px !important;
 }
 
-body.silica-deckbrowser a.deck,
-body.silica-deckbrowser .collapse {
-    font-weight: 500;
+body.silica-deckbrowser a.deck {
+    font-weight: 400;
     color: var(--silica-fg);
     text-decoration: none !important;
     cursor: default;
+    transition: color 110ms ease;
+}
+
+body.silica-deckbrowser tr.current a.deck {
+    font-weight: 560;
 }
 
 body.silica-deckbrowser a.deck:hover,
@@ -323,14 +402,29 @@ body.silica-deckbrowser .collapse:hover {
 }
 
 body.silica-deckbrowser .collapse {
+    display: inline-block;
+    width: 14px;
+    text-align: center;
+    font-weight: 400;
     color: var(--silica-fg-muted);
-    margin-right: 4px;
+    opacity: 0.55;
+    margin-right: 6px;
+    text-decoration: none !important;
+    cursor: default;
+    transition: opacity 110ms ease, color 110ms ease;
 }
 
-body.silica-deckbrowser .count {
+body.silica-deckbrowser .collapse:hover {
+    opacity: 1;
+    color: var(--silica-fg);
+}
+
+body.silica-deckbrowser td.count {
+    text-align: right;
     font-size: 13px;
     font-variant-numeric: tabular-nums;
     font-weight: 500;
+    width: 68px;
 }
 
 body.silica-deckbrowser .zero-count {
@@ -338,84 +432,121 @@ body.silica-deckbrowser .zero-count {
     font-weight: 400;
 }
 
+body.silica-deckbrowser td.opts {
+    width: 28px;
+    text-align: right;
+}
+
 body.silica-deckbrowser .gears {
-    opacity: 0.72;
+    opacity: 0.38;
+    transition: opacity 140ms ease;
+}
+
+body.silica-deckbrowser tr.deck:hover .gears,
+body.silica-deckbrowser tr.current .gears,
+body.silica-deckbrowser .gears:hover {
+    opacity: 0.85;
 }
 
 body.silica-deckbrowser #studiedToday {
     display: inline-block;
-    margin: 14px auto 4px auto !important;
-    padding: 4px 12px;
+    margin: 22px auto 10px auto !important;
+    padding: 5px 15px;
     font-size: 12px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
+    font-weight: 450;
+    letter-spacing: -0.008em;
+    font-variant-numeric: tabular-nums;
     color: var(--silica-fg-muted);
-    background: var(--silica-glass-elevated);
+    background: var(--silica-glass-track);
+    backdrop-filter: blur(var(--silica-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(175%);
     border: 0.5px solid var(--silica-border-subtle);
     border-radius: 999px;
     box-shadow: inset 0 0.5px 0 var(--silica-specular);
 }
 
 body.silica-deckbrowser .callout {
-    background: var(--silica-glass-elevated);
+    background: var(--silica-glass-sheen);
+    backdrop-filter: blur(var(--silica-blur)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(180%);
     border: 0.5px solid var(--silica-border);
     border-radius: var(--silica-radius);
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Keep Review Heatmap transparent & legible on Liquid Glass */
+body.silica-deckbrowser #review-heatmap,
+body.silica-deckbrowser .rh-container {
+    background: transparent !important;
 }
 
 /* ============================================================
-   Overview — Native SF Pro Display Heading & Clean Layout
+   Overview — Native SF Pro Display Heading & Liquid Glass Layout
    ============================================================ */
 body.silica-overview center {
     max-width: 560px;
-    margin: 20px auto;
-    padding: 12px 18px;
+    margin: 26px auto;
+    padding: 16px 22px;
     background: transparent;
     border: none;
     box-shadow: none;
 }
 
 body.silica-overview h3 {
-    font-size: 22px;
+    font-family: var(--silica-display-font) !important;
+    font-size: 24px;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--silica-fg);
     margin-top: 0;
 }
 
 body.silica-overview .descfont {
-    font-size: 13px;
+    font-size: 13.5px;
+    line-height: 1.5;
     color: var(--silica-fg-muted);
 }
 
 /* ============================================================
-   Reviewer — Clean Liquid Glass Card & Input Styling
+   Reviewer — Generous Breathing Room & Liquid Glass Controls
    ============================================================ */
 body.silica-reviewer {
-    margin: 24px 28px !important;
+    margin: 30px 40px !important;
     font-family: var(--silica-font);
+    line-height: 1.55;
 }
 
 body.silica-reviewer hr#answer {
-    height: 0.5px;
-    background: var(--silica-border);
-    margin: 1.2em auto;
-    max-width: 85%;
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--silica-border) 20%, var(--silica-border) 80%, transparent 100%);
+    margin: 1.4em auto;
+    max-width: 82%;
 }
 
 body.silica-reviewer #typeans {
     background: var(--silica-glass-input) !important;
+    backdrop-filter: blur(var(--silica-blur)) saturate(175%);
+    -webkit-backdrop-filter: blur(var(--silica-blur)) saturate(175%);
     color: var(--silica-fg) !important;
     border: 0.5px solid var(--silica-border) !important;
-    border-radius: 9px !important;
-    padding: 7px 12px !important;
+    border-radius: 12px !important;
+    padding: 8px 14px !important;
     font-size: 14px;
     outline: none;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
 body.silica-reviewer #typeans:focus {
     border-color: var(--silica-accent) !important;
-    box-shadow: 0 0 0 3px var(--silica-accent-soft);
+    box-shadow:
+        inset 0 0.5px 0 var(--silica-specular),
+        0 0 0 3px var(--silica-accent-soft);
 }
 
 body.silica-reviewer .replay-button svg circle {
@@ -427,8 +558,17 @@ body.silica-reviewer .replay-button svg path {
     fill: var(--silica-fg) !important;
 }
 
+body.silica-reviewer kbd {
+    background: var(--silica-glass-sheen);
+    border: 0.5px solid var(--silica-border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.88em;
+    box-shadow: inset 0 0.5px 0 var(--silica-specular);
+}
+
 /* ============================================================
-   Bottom Bar — Clean Apple Pill Buttons
+   Bottom Bar — Balanced Liquid Glass Capsule Controls
    ============================================================ */
 body.silica-bottom {
     background: transparent !important;
@@ -438,57 +578,96 @@ body.silica-bottom {
 
 body.silica-bottom #outer {
     border-top: none !important;
-    padding: 0 0 4px 0;
+    padding: 2px 0 6px 0;
 }
 
 body.silica-bottom.silica-pills #header,
 body.silica-bottom.silica-pills #innertable {
     width: auto !important;
     margin: 0 auto !important;
-    padding: 2px 6px !important;
+    padding: 2px 8px !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
 body.silica-bottom.silica-pills #innertable {
-    min-width: min(640px, calc(100vw - 16px));
+    min-width: min(640px, calc(100vw - 48px));
 }
 
 body.silica-bottom button {
-    margin: 4px 5px !important;
+    margin: 4px 6px !important;
 }
 
 body.silica-bottom .stattxt,
 body.silica-bottom .nobold {
+    display: inline-block;
+    margin-bottom: 4px;
     color: var(--silica-fg-muted);
     font-size: 11px;
     font-weight: 500;
+    font-variant-numeric: tabular-nums;
     letter-spacing: -0.004em;
 }
 
-/* Crisp Apple system tints for Reviewer ease buttons */
+/* Semantic Tinted Liquid Glass for Reviewer Ease Buttons */
 body.silica-bottom button[data-ease="1"] {
-    color: #FF3B30 !important;
+    color: #D70015 !important;
+    background: linear-gradient(180deg, rgba(255, 59, 48, 0.16) 0%, rgba(255, 59, 48, 0.08) 100%) !important;
+    border-color: rgba(255, 59, 48, 0.26) !important;
+}
+body.silica-bottom button[data-ease="1"]:hover {
+    background: linear-gradient(180deg, rgba(255, 59, 48, 0.26) 0%, rgba(255, 59, 48, 0.14) 100%) !important;
 }
 :root.night-mode body.silica-bottom button[data-ease="1"] {
     color: #FF6961 !important;
+    background: linear-gradient(180deg, rgba(255, 105, 97, 0.18) 0%, rgba(255, 105, 97, 0.09) 100%) !important;
+    border-color: rgba(255, 105, 97, 0.30) !important;
+}
+:root.night-mode body.silica-bottom button[data-ease="1"]:hover {
+    background: linear-gradient(180deg, rgba(255, 105, 97, 0.28) 0%, rgba(255, 105, 97, 0.16) 100%) !important;
 }
 
 body.silica-bottom button[data-ease="2"] {
-    color: #C97A00 !important;
+    color: #B26A00 !important;
+    background: linear-gradient(180deg, rgba(255, 159, 10, 0.18) 0%, rgba(255, 159, 10, 0.09) 100%) !important;
+    border-color: rgba(255, 159, 10, 0.28) !important;
+}
+body.silica-bottom button[data-ease="2"]:hover {
+    background: linear-gradient(180deg, rgba(255, 159, 10, 0.28) 0%, rgba(255, 159, 10, 0.15) 100%) !important;
 }
 :root.night-mode body.silica-bottom button[data-ease="2"] {
     color: #FFD60A !important;
+    background: linear-gradient(180deg, rgba(255, 214, 10, 0.16) 0%, rgba(255, 214, 10, 0.08) 100%) !important;
+    border-color: rgba(255, 214, 10, 0.28) !important;
+}
+:root.night-mode body.silica-bottom button[data-ease="2"]:hover {
+    background: linear-gradient(180deg, rgba(255, 214, 10, 0.26) 0%, rgba(255, 214, 10, 0.14) 100%) !important;
 }
 
 body.silica-bottom button[data-ease="3"] {
-    color: #248A3D !important;
+    color: #1D7A34 !important;
+    background: linear-gradient(180deg, rgba(48, 209, 88, 0.18) 0%, rgba(48, 209, 88, 0.09) 100%) !important;
+    border-color: rgba(48, 209, 88, 0.28) !important;
+}
+body.silica-bottom button[data-ease="3"]:hover {
+    background: linear-gradient(180deg, rgba(48, 209, 88, 0.28) 0%, rgba(48, 209, 88, 0.16) 100%) !important;
 }
 :root.night-mode body.silica-bottom button[data-ease="3"] {
     color: #30D158 !important;
+    background: linear-gradient(180deg, rgba(48, 209, 88, 0.18) 0%, rgba(48, 209, 88, 0.09) 100%) !important;
+    border-color: rgba(48, 209, 88, 0.30) !important;
+}
+:root.night-mode body.silica-bottom button[data-ease="3"]:hover {
+    background: linear-gradient(180deg, rgba(48, 209, 88, 0.28) 0%, rgba(48, 209, 88, 0.16) 100%) !important;
 }
 
 body.silica-bottom button[data-ease="4"] {
     color: var(--silica-accent) !important;
+    background: linear-gradient(180deg, var(--silica-accent-soft) 0%, rgba(10, 132, 255, 0.06) 100%) !important;
+    border-color: var(--silica-accent-border) !important;
+}
+body.silica-bottom button[data-ease="4"]:hover {
+    background: linear-gradient(180deg, var(--silica-accent-glass-bottom) 0%, var(--silica-accent-soft) 100%) !important;
+    color: #FFFFFF !important;
 }

@@ -1,4 +1,5 @@
 {
+    "config_version": 1,
     "enabled": true,
     "glass_style": "regular",
     "window_material": "menu",
@@ -7,8 +8,8 @@
     "floating_pills": true,
     "style_dialogs": true,
     "stay_active": true,
-    "card_corner_radius": 12,
-    "card_inset": 8,
+    "card_corner_radius": 18,
+    "card_inset": 24,
     "light_card_opacity": 0.14,
     "dark_card_opacity": 0.0,
     "accent_color": "system",

@@ -22,32 +22,89 @@ def build_qt_stylesheet(cfg: GlassConfig, *, dark_mode: bool) -> str:
         return ""
 
     accent = cfg.accent_hex(dark_mode)
+    ar, ag, ab = cfg.accent_rgb(dark_mode)
     if dark_mode:
         fg = "#F5F5F7"
         fg_muted = "rgba(255, 255, 255, 0.68)"
         surface = "#242529"
-        surface_glass = "rgba(255, 255, 255, 0.08)"
-        surface_elevated = "rgba(255, 255, 255, 0.13)"
-        surface_input = "rgba(255, 255, 255, 0.09)"
-        surface_hover = "rgba(255, 255, 255, 0.14)"
-        border = "rgba(255, 255, 255, 0.16)"
-        border_subtle = "rgba(255, 255, 255, 0.10)"
-        menu_bg = "rgba(36, 37, 42, 0.96)"
-        selection_bg = "rgba(10, 132, 255, 0.34)"
+        surface_glass = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.11), stop:1 rgba(255, 255, 255, 0.05))"
+        )
+        surface_elevated = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.18), stop:0.55 rgba(255, 255, 255, 0.08), "
+            "stop:1 rgba(255, 255, 255, 0.12))"
+        )
+        surface_input = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.10), stop:1 rgba(255, 255, 255, 0.06))"
+        )
+        surface_hover = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.24), stop:1 rgba(255, 255, 255, 0.13))"
+        )
+        surface_hover_flat = "rgba(255, 255, 255, 0.13)"
+        border = "rgba(255, 255, 255, 0.20)"
+        border_top = "rgba(255, 255, 255, 0.34)"
+        border_subtle = "rgba(255, 255, 255, 0.11)"
+        menu_bg = "rgba(32, 34, 40, 0.84)"
+        selection_bg = f"rgba({ar}, {ag}, {ab}, 0.34)"
+        accent_glass = (
+            f"qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            f"stop:0 rgba({ar}, {ag}, {ab}, 0.66), stop:1 rgba({ar}, {ag}, {ab}, 0.46))"
+        )
+        accent_glass_hover = (
+            f"qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            f"stop:0 rgba({ar}, {ag}, {ab}, 0.78), stop:1 rgba({ar}, {ag}, {ab}, 0.56))"
+        )
+        accent_border = f"rgba({min(255, ar + 70)}, {min(255, ag + 70)}, {min(255, ab + 70)}, 0.52)"
+        slider_handle = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.96), stop:1 rgba(225, 228, 236, 0.82))"
+        )
         scrollbar = "rgba(255, 255, 255, 0.24)"
-        scrollbar_hover = "rgba(255, 255, 255, 0.40)"
+        scrollbar_hover = "rgba(255, 255, 255, 0.42)"
     else:
         fg = "#1D1D1F"
         fg_muted = "rgba(0, 0, 0, 0.58)"
         surface = "#F5F5F7"
-        surface_glass = "rgba(255, 255, 255, 0.54)"
-        surface_elevated = "rgba(255, 255, 255, 0.78)"
-        surface_input = "rgba(255, 255, 255, 0.64)"
-        surface_hover = "rgba(0, 0, 0, 0.06)"
+        surface_glass = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.62), stop:1 rgba(255, 255, 255, 0.42))"
+        )
+        surface_elevated = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.82), stop:0.55 rgba(255, 255, 255, 0.56), "
+            "stop:1 rgba(255, 255, 255, 0.66))"
+        )
+        surface_input = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.70), stop:1 rgba(255, 255, 255, 0.52))"
+        )
+        surface_hover = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.94), stop:1 rgba(255, 255, 255, 0.72))"
+        )
+        surface_hover_flat = "rgba(0, 0, 0, 0.06)"
         border = "rgba(0, 0, 0, 0.12)"
-        border_subtle = "rgba(0, 0, 0, 0.07)"
-        menu_bg = "rgba(250, 250, 252, 0.96)"
-        selection_bg = "rgba(0, 122, 255, 0.22)"
+        border_top = "rgba(255, 255, 255, 0.88)"
+        border_subtle = "rgba(0, 0, 0, 0.08)"
+        menu_bg = "rgba(250, 250, 254, 0.86)"
+        selection_bg = f"rgba({ar}, {ag}, {ab}, 0.22)"
+        accent_glass = (
+            f"qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            f"stop:0 rgba({ar}, {ag}, {ab}, 0.80), stop:1 rgba({ar}, {ag}, {ab}, 0.64))"
+        )
+        accent_glass_hover = (
+            f"qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            f"stop:0 rgba({ar}, {ag}, {ab}, 0.88), stop:1 rgba({ar}, {ag}, {ab}, 0.74))"
+        )
+        accent_border = "rgba(255, 255, 255, 0.48)"
+        slider_handle = (
+            "qlineargradient(x1:0, y1:0, x2:0, y2:1, "
+            "stop:0 rgba(255, 255, 255, 0.98), stop:1 rgba(240, 242, 248, 0.88))"
+        )
         scrollbar = "rgba(0, 0, 0, 0.20)"
         scrollbar_hover = "rgba(0, 0, 0, 0.36)"
 
@@ -78,7 +135,7 @@ QMainWindow[silicaGlassGlass="true"] > QWidget#centralwidget {{
     font-size: 13px;
 }}
 
-QDockWidget, QDockWidget > QWidget, QFrame, QStackedWidget, QToolBar, QStatusBar {{
+QDockWidget, QDockWidget > QWidget, QFrame, QStackedWidget, QToolBar, QStatusBar, QScrollArea, QScrollArea > QWidget > QWidget {{
     background: transparent;
     border: none;
     color: {fg};
@@ -89,6 +146,19 @@ QDockWidget QTreeView {{
     border: none;
 }}
 
+QLabel {{
+    background: transparent;
+    color: {fg};
+}}
+
+QToolTip {{
+    background: {menu_bg};
+    color: {fg};
+    border: 1px solid {border};
+    border-radius: 9px;
+    padding: 4px 9px;
+}}
+
 QMenuBar {{
     background: transparent;
     border: none;
@@ -96,24 +166,24 @@ QMenuBar {{
 }}
 QMenuBar::item {{
     background: transparent;
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
 }}
 QMenuBar::item:selected {{
-    background: {surface_hover};
+    background: {surface_hover_flat};
 }}
 
 QMenu {{
     background: {menu_bg};
     color: {fg};
     border: 1px solid {border};
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 5px;
 }}
 QMenu::item {{
     background: transparent;
     padding: 5px 14px;
-    border-radius: 6px;
+    border-radius: 7px;
 }}
 QMenu::item:selected {{
     background: {selection_bg};
@@ -128,41 +198,49 @@ QMenu::separator {{
 QPushButton, QToolButton {{
     background: {surface_elevated};
     color: {fg};
-    border: 0.5px solid {border};
-    border-radius: 8px;
-    padding: 5px 14px;
+    border: 1px solid {border};
+    border-radius: 10px;
+    padding: 5px 15px;
     min-height: 20px;
     margin: 1px;
 }}
 QToolButton {{
-    padding: 4px 8px;
+    padding: 4px 9px;
+    border-radius: 9px;
 }}
 QPushButton:hover, QToolButton:hover {{
     background: {surface_hover};
-    border: 0.5px solid {border};
+    border: 1px solid {border};
 }}
 QPushButton:pressed, QPushButton:checked, QToolButton:pressed, QToolButton:checked {{
     background: {selection_bg};
-    border: 0.5px solid {accent};
+    border: 1px solid {accent_border};
 }}
 QPushButton:default {{
-    background: {accent};
+    background: {accent_glass};
     color: #FFFFFF;
-    border: 0.5px solid transparent;
+    border: 1px solid {accent_border};
+    font-weight: 600;
 }}
 QPushButton:default:hover {{
-    background: {accent};
-    border: 0.5px solid rgba(255, 255, 255, 0.35);
+    background: {accent_glass_hover};
+    border: 1px solid {accent_border};
     margin: 1px;
 }}
 
 QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox, QDateTimeEdit, QComboBox {{
     background: {surface_input};
     color: {fg};
-    border: 0.5px solid {border};
-    border-radius: 8px;
-    padding: 4px 8px;
+    border: 1px solid {border};
+    border-radius: 9px;
+    padding: 4px 9px;
     selection-background-color: {selection_bg};
+}}
+QSpinBox::up-button, QSpinBox::down-button,
+QDoubleSpinBox::up-button, QDoubleSpinBox::down-button {{
+    background: transparent;
+    border: none;
+    width: 16px;
 }}
 QComboBox:!editable {{
     background: {surface_elevated};
@@ -188,15 +266,16 @@ QComboBox QAbstractItemView, QComboBox::item {{
     color: {fg};
     selection-background-color: {selection_bg};
     selection-color: {fg};
-    border-radius: 8px;
+    border: 1px solid {border};
+    border-radius: 10px;
 }}
-QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus, QComboBox:focus, QComboBox:editable:focus {{
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus, QComboBox:editable:focus {{
     border: 1.5px solid {accent};
 }}
 
 QCheckBox::indicator, QRadioButton::indicator, QMenu::indicator {{
     background: {surface_input};
-    border: 0.5px solid {border};
+    border: 1px solid {border};
     border-radius: 5px;
     width: 15px;
     height: 15px;
@@ -205,52 +284,65 @@ QRadioButton::indicator {{
     border-radius: 8px;
 }}
 QCheckBox::indicator:checked, QRadioButton::indicator:checked {{
-    background: {accent};
-    border-color: {accent};
+    background: {accent_glass};
+    border-color: {accent_border};
 }}
 
 QSlider::groove:horizontal {{
-    height: 5px;
-    background: {surface_elevated};
-    border: none;
-    border-radius: 2.5px;
+    height: 6px;
+    background: {surface_input};
+    border: 1px solid {border_subtle};
+    border-radius: 3px;
 }}
 QSlider::sub-page:horizontal {{
-    background: {accent};
-    border-radius: 2.5px;
+    background: {accent_glass};
+    border-radius: 3px;
 }}
 QSlider::handle:horizontal {{
-    background: #FFFFFF;
-    border: 0.5px solid rgba(0, 0, 0, 0.18);
+    background: {slider_handle};
+    border: 1px solid {border};
     border-radius: 8px;
-    width: 16px;
+    width: 20px;
     height: 16px;
     margin: -5.5px 0;
+}}
+
+QProgressBar {{
+    background: {surface_input};
+    color: {fg};
+    border: 1px solid {border};
+    border-radius: 7px;
+    text-align: center;
+    min-height: 12px;
+}}
+QProgressBar::chunk {{
+    background: {accent_glass};
+    border-radius: 6px;
 }}
 
 QTabWidget::pane {{
     top: 0px;
     background: {surface_glass};
-    border: 0.5px solid {border_subtle};
-    border-radius: 10px;
-    padding: 6px;
+    border: 1px solid {border};
+    border-radius: 14px;
+    padding: 8px;
 }}
 QTabBar::tab {{
     background: transparent;
     color: {fg_muted};
-    border: none;
-    border-radius: 8px;
-    padding: 5px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 5px 14px;
     margin: 2px;
 }}
 QTabBar::tab:hover {{
-    background: {surface_hover};
+    background: {surface_hover_flat};
     color: {fg};
 }}
 QTabBar::tab:selected {{
     background: {surface_elevated};
     color: {fg};
-    border: 0.5px solid {border_subtle};
+    border: 1px solid {border};
 }}
 
 QTreeView, QTreeWidget, QTableView, QListView, QListWidget {{
@@ -259,7 +351,7 @@ QTreeView, QTreeWidget, QTableView, QListView, QListWidget {{
     alternate-background-color: transparent;
     color: {fg};
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     gridline-color: {border_subtle};
     selection-background-color: {selection_bg};
     selection-color: {fg};
@@ -270,11 +362,11 @@ QAbstractScrollArea, QAbstractScrollArea > QWidget {{
 }}
 QTreeView::item, QTableView::item, QListView::item {{
     padding: 3px 6px;
-    border-radius: 6px;
+    border-radius: 7px;
     background: transparent;
 }}
 QTreeView::item:hover, QTableView::item:hover, QListView::item:hover {{
-    background: {surface_hover};
+    background: {surface_hover_flat};
 }}
 QTreeView::item:selected, QTableView::item:selected, QListView::item:selected {{
     background: {selection_bg};
@@ -291,29 +383,29 @@ QHeaderView::section:only-one {{
     background: transparent;
     color: {fg_muted};
     border: none;
-    border-bottom: 0.5px solid {border_subtle};
-    border-right: 0.5px solid {border_subtle};
+    border-bottom: 1px solid {border_subtle};
+    border-right: 1px solid {border_subtle};
     padding: 5px 8px;
     font-size: 11px;
     font-weight: 600;
 }}
 QHeaderView::section:hover,
 QHeaderView::section:pressed {{
-    background: {surface_hover};
+    background: {surface_hover_flat};
 }}
 
 QGroupBox {{
     background: {surface_glass};
-    border: 0.5px solid {border_subtle};
-    border-radius: 10px;
-    margin-top: 10px;
-    padding-top: 10px;
+    border: 1px solid {border};
+    border-radius: 14px;
+    margin-top: 12px;
+    padding-top: 12px;
     color: {fg};
 }}
 QGroupBox::title {{
     subcontrol-origin: margin;
-    left: 10px;
-    padding: 0 4px;
+    left: 12px;
+    padding: 0 6px;
     color: {fg_muted};
 }}
 
@@ -394,8 +486,11 @@ class GlassWindowController:
                 self._orig_spacing = layout.spacing()
 
             inset = cfg.card_inset
-            layout.setContentsMargins(inset, 0, inset, inset)
-            layout.setSpacing(max(4, inset))
+            top_margin = 0 if cfg.unified_titlebar else max(6, min(inset, 14))
+            bottom_margin = max(12, min(inset, 18))
+            spacing = max(8, min(inset // 2 + 2, 16))
+            layout.setContentsMargins(inset, top_margin, inset, bottom_margin)
+            layout.setSpacing(spacing)
 
         # Make Qt window & all three main webviews transparent without destroying QWindow
         mw.setProperty("silicaGlassMain", True)
@@ -556,6 +651,20 @@ class GlassWindowController:
         wh = top.windowHandle() if callable(getattr(top, "windowHandle", None)) else None
         return bool(wh is not None and wh.format().alphaBufferSize() >= 8)
 
+    @staticmethod
+    def _detect_primary_webview(widget: Any) -> Any:
+        """Return the single primary AnkiWebView/QWebEngineView child of a dialog, if any."""
+        try:
+            from aqt.qt import QWidget
+        except Exception:
+            return None
+        matches = [
+            child
+            for child in widget.findChildren(QWidget)
+            if callable(getattr(child, "page", None)) and hasattr(child, "eval")
+        ]
+        return matches[0] if len(matches) == 1 else None
+
     def attach_secondary_window(
         self,
         widget: Any,
@@ -564,7 +673,7 @@ class GlassWindowController:
         dark_mode: bool,
         card_widget: Any = None,
     ) -> None:
-        """Attach behind-window vibrancy and optional Liquid Glass card to secondary windows."""
+        """Attach behind-window vibrancy and native Liquid Glass to secondary windows."""
         if widget is None:
             return
         if widget.property("silicaGlassMain") is None:
@@ -577,6 +686,14 @@ class GlassWindowController:
 
         # Style item views early so Browser's SidebarTreeView & Table lose stripes before paint.
         self._style_secondary_item_views(widget, cfg=cfg, dark_mode=dark_mode)
+
+        # Give AddCards generous macOS breathing room around its top bar, editor card, and footer.
+        if type(widget).__name__ == "AddCards":
+            lay = widget.layout() if callable(getattr(widget, "layout", None)) else None
+            if lay is not None:
+                inset = max(14, min(cfg.card_inset, 24))
+                lay.setContentsMargins(inset, 10, inset, 14)
+                lay.setSpacing(10)
 
         # Never call QWindow.destroy() on windows containing QWebEngineView (AddCards, Browser).
         if not self.window_supports_translucency(widget):
@@ -596,6 +713,8 @@ class GlassWindowController:
         resolved_card = card_widget
         if resolved_card is None and widget in self._pending_card_widgets:
             resolved_card = self._pending_card_widgets[widget]()
+        if resolved_card is None:
+            resolved_card = self._detect_primary_webview(widget)
         if resolved_card is not None:
             self._secondary_card_widgets[win_id] = weakref.ref(resolved_card)
 
@@ -603,7 +722,7 @@ class GlassWindowController:
             update_window_glass(
                 self._secondary_handles[win_id],
                 material=cfg.window_material,
-                glass_style=cfg.glass_style if win_id in self._secondary_card_widgets else "frosted",
+                glass_style=cfg.glass_style,
                 corner_radius=float(cfg.card_corner_radius),
                 dark_mode=dark_mode,
                 card_tint_opacity=cfg.card_opacity(dark_mode),
@@ -613,12 +732,13 @@ class GlassWindowController:
             self._sync_secondary_card_geometry(win_id)
             return
 
-        use_card = win_id in self._secondary_card_widgets
+        has_sub_card = win_id in self._secondary_card_widgets
         handle = attach_window_glass(
             win_id,
             material=cfg.window_material,
-            glass_style=cfg.glass_style if use_card else "frosted",
-            use_glass_card=use_card,
+            glass_style=cfg.glass_style,
+            use_glass_card=True,
+            auto_resize_card=not has_sub_card,
             corner_radius=float(cfg.card_corner_radius),
             dark_mode=dark_mode,
             card_tint_opacity=cfg.card_opacity(dark_mode),
@@ -856,11 +976,10 @@ class GlassWindowController:
                     self._pop_secondary_state(wid, remove_native=False)
                     continue
                 self._style_secondary_item_views(widget, cfg=cfg, dark_mode=dark_mode)
-            use_card = wid in self._secondary_card_widgets
             update_window_glass(
                 handle,
                 material=cfg.window_material,
-                glass_style=cfg.glass_style if use_card else "frosted",
+                glass_style=cfg.glass_style,
                 corner_radius=float(cfg.card_corner_radius),
                 dark_mode=dark_mode,
                 card_tint_opacity=cfg.card_opacity(dark_mode),

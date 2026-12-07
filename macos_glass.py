@@ -360,7 +360,8 @@ def attach_window_glass(
     material: str = "menu",
     glass_style: str = "regular",
     use_glass_card: bool = True,
-    corner_radius: float = 12.0,
+    auto_resize_card: bool = False,
+    corner_radius: float = 16.0,
     dark_mode: bool = False,
     card_tint_opacity: float = 0.0,
     blur_level: float = 0.65,
@@ -419,7 +420,7 @@ def attach_window_glass(
 
     _apply_blur_level(b, ns_win, ve, blur_level)
 
-    # Optional Liquid Glass card view above the window backdrop, still below QNSView
+    # Liquid Glass view above the window backdrop, still below QNSView
     ge = 0
     if use_glass_card and glass_style != "frosted" and has_native_liquid_glass():
         ge_cls = b.passthrough_class(b"NSGlassEffectView", b"SilicaAnkiGlassEffectView")
@@ -429,6 +430,8 @@ def attach_window_glass(
                 b._msg_void_ulong(ge, b.sel(b"setStyle:"), GLASS_STYLES.get(glass_style, 0))
                 b._msg_void_double(ge, b.sel(b"setCornerRadius:"), float(corner_radius))
                 b._msg_void_bool(ge, b.sel(b"setClipsToBounds:"), True)
+                if auto_resize_card:
+                    b._msg_void_ulong(ge, b.sel(b"setAutoresizingMask:"), _AUTORESIZE_WIDTH_HEIGHT)
                 tint = _create_card_tint(b, dark_mode=dark_mode, opacity=card_tint_opacity)
                 if tint:
                     b._msg_void_id(ge, b.sel(b"setTintColor:"), tint)
